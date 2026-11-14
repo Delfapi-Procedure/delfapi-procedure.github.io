@@ -47,6 +47,13 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .cist{background:var(--carta);border:1px solid var(--riga);border-radius:14px;padding:6px 10px;margin-bottom:6px}.cist svg{display:block;width:100%;max-height:170px}
 #liv,#onda{transition:transform .5s ease}
+.cist-info{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 6px}
+.cist-info b{font:700 30px "Barlow Condensed",sans-serif}.cist-info span{color:var(--testo-2);font-weight:600}
+.cist-info small{display:block;color:var(--testo-2);font-size:15px}.cist-info.basso b{color:#b4231a}
+.tara-btn{border:2px solid var(--riga);background:transparent;color:var(--testo);border-radius:999px;min-height:44px;padding:0 14px;font-weight:700;cursor:pointer}
+.tara{border-top:1px solid var(--riga);padding:10px 4px 4px}.tara p{margin:6px 0}.tara .btn{width:100%}
+.tara-riga{display:flex;gap:8px}.tara-riga input{flex:1;min-width:0;min-height:52px;border:2px solid var(--riga);border-radius:12px;background:var(--carta);color:var(--testo);font:700 26px "Barlow Condensed",sans-serif;padding:0 12px}.tara-riga .btn{width:auto;padding:0 18px}
+.tara small{display:block;color:var(--testo-2);margin-top:8px}
 @keyframes cade{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}#goccia.va{animation:cade .9s ease-in infinite}
 .passo{display:flex;align-items:center;gap:10px;font-size:26px;margin:20px 0 10px}.passo>span:first-child{flex:0 0 34px;height:34px;border-radius:50%;background:#e8590c;color:#fff;display:grid;place-items:center;font-size:21px}
 .mezzi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -93,6 +100,14 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
       <circle id="goccia" cx="292" cy="132" r="5" fill="#f2b600" opacity="0"/>
       <text x="145" y="80" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="700" font-size="30" fill="#141414" id="cist-txt">GASOLIO</text>
     </svg>
+    <div class="cist-info"><div><b id="cist-l">—</b> <span>su 3.127 L</span><small id="cist-dopo"></small></div><button class="tara-btn" id="tara-btn" type="button">⚙ Taratura</button></div>
+    <div class="tara" id="tara" hidden>
+      <p>Hai riempito la cisterna? Porta il conteggio a cisterna piena.</p>
+      <button class="btn verde" id="tara-piena" type="button">Cisterna piena – 3.127 litri</button>
+      <p>Oppure scrivi i litri presenti adesso:</p>
+      <div class="tara-riga"><input id="tara-litri" type="text" inputmode="decimal" placeholder="es. 1127" aria-label="Litri presenti in cisterna"><button class="btn" id="tara-imposta" type="button">Imposta</button></div>
+      <small id="tara-agg"></small>
+    </div>
   </section>
 
   <h2 class="passo"><span>1</span> Quale mezzo?</h2>
@@ -161,11 +176,32 @@ function disegnaMezzi(){
   document.querySelectorAll(".mz").forEach(function(b){ b.onclick=function(){ SCELTO=MEZZI[+b.dataset.i]; document.querySelectorAll(".mz").forEach(function(x){x.classList.toggle("on",x===b)}); var ore=SCELTO.unita==="ore";
     $("#lab-lett").textContent=ore?"Contaore":"Contachilometri"; $("#unita").textContent=ore?"ore":"km"; $("#aiuto-lett").textContent=ore?"Scrivi le ore di lavoro che segna il contaore del muletto.":"Scrivi i chilometri che segna il cruscotto."; $("#lett").focus(); }; });
 }
+var CAP=3127, CIST=null;
+function fmt(n){ return Math.round(n).toLocaleString("it-IT"); }
+function cistLocale(){ try{ var c=JSON.parse(localStorage.getItem("cisterna-ncb")||"null"); if(c&&typeof c.livello==="number") return c; }catch(e){} return {livello:CAP-2000,agg:"stima iniziale: 2.000 litri già usati"}; }
+function salvaLocale(){ try{ localStorage.setItem("cisterna-ncb",JSON.stringify(CIST)); }catch(e){} }
 function livello(){
-  var l=parseFloat(String($("#litri").value).replace(",","."))||0, f=Math.min(l/250,1);
-  var y=f*80; $("#liv").style.transform="translateY("+y+"px)"; $("#onda").style.transform="translateY("+y+"px)";
-  $("#goccia").classList.toggle("va",l>0); $("#cist-txt").textContent=l>0?("− "+String(l).replace(".",",")+" L"):"GASOLIO";
+  var l=parseFloat(String($("#litri").value).replace(",","."))||0, cur=CIST?CIST.livello:CAP, dopo=Math.max(cur-l,0);
+  var f=Math.max(0,Math.min((l>0?dopo:cur)/CAP,1)), y=(1-f)*88;
+  $("#liv").style.transform="translateY("+y+"px)"; $("#onda").style.transform="translateY("+y+"px)";
+  $("#goccia").classList.toggle("va",l>0); $("#cist-txt").textContent=l>0?("− "+String(l).replace(".",",")+" L"):Math.round(cur/CAP*100)+"%";
+  $("#cist-l").textContent=fmt(cur)+" L"; $(".cist-info").classList.toggle("basso",cur<CAP*0.15);
+  $("#cist-dopo").textContent=l>0?("dopo questo rifornimento: "+fmt(dopo)+" L"+(l>cur?" – più dei litri contati, controlla la taratura":"")):(CIST&&CIST.agg?CIST.agg:"");
 }
+function tara(nuovo){
+  if(!(nuovo>=0&&nuovo<=CAP)) return esito("Scrivi un valore fra 0 e "+fmt(CAP)+" litri.","ko");
+  if(!confirm("Impostare la cisterna a "+fmt(nuovo)+" litri?")) return;
+  var adesso=new Date().toLocaleString("it-IT",{dateStyle:"short",timeStyle:"short"});
+  if(!API){ CIST={livello:nuovo,agg:"taratura del "+adesso+" (solo su questo telefono)"}; salvaLocale(); livello(); $("#tara").hidden=true; return esito("Cisterna impostata a "+fmt(nuovo)+" litri.","ok"); }
+  esito("Taratura…","info");
+  post({azione:"taratura",pin:OP.pin,livello:nuovo}).then(function(r){
+    if(!r.ok) return esito("Taratura non salvata: "+r.errore,"ko");
+    CIST={livello:r.livello,agg:"taratura del "+r.quando+" – "+OP.nome}; livello(); $("#tara").hidden=true; esito("Cisterna impostata a "+fmt(r.livello)+" litri.","ok");
+  }).catch(function(){ esito("Nessuna connessione: taratura non salvata.","ko"); });
+}
+$("#tara-btn").onclick=function(){ $("#tara").hidden=!$("#tara").hidden; };
+$("#tara-piena").onclick=function(){ tara(CAP); };
+$("#tara-imposta").onclick=function(){ tara(parseFloat(String($("#tara-litri").value).replace(",","."))); };
 function esito(t,c){ var e=$("#esito"); e.className="esito on "+c; e.textContent=t; }
 function registra(){
   if(!SCELTO) return esito("Scegli il mezzo.","ko");
@@ -173,19 +209,22 @@ function registra(){
   var lett=$("#lett").value.replace(/\D/g,""), litri=String($("#litri").value).replace(",",".");
   if(!lett) return esito("Scrivi la lettura del "+(SCELTO.unita==="ore"?"contaore":"contachilometri")+".","ko");
   if(!(parseFloat(litri)>0)) return esito("Scrivi i litri.","ko");
-  if(!API) return esito("Anteprima: rifornimento non salvato. "+SCELTO.sigla+" · "+lett+" "+SCELTO.unita+" · "+litri.replace(".",",")+" litri.","info");
+  if(!API){ CIST.livello=Math.max(CIST.livello-parseFloat(litri),0); CIST.agg="ultimo: "+SCELTO.sigla+", "+litri.replace(".",",")+" L (solo su questo telefono)"; salvaLocale();
+    esito("Anteprima: rifornimento non salvato nel foglio, ma tolto dal conteggio della cisterna su questo telefono. "+SCELTO.sigla+" · "+lett+" "+SCELTO.unita+" · "+litri.replace(".",",")+" litri.","info");
+    $("#lett").value=""; $("#litri").value=""; $("#nota").value=""; livello(); return; }
   var b=$("#registra"); b.disabled=true; esito("Registrazione…","info");
   post({azione:"rifornimento",pin:OP.pin,mezzo:SCELTO.sigla,lettura:lett,litri:litri,nota:$("#nota").value}).then(function(r){
     b.disabled=false; if(!r.ok) return esito("Non salvato: "+r.errore,"ko");
-    esito("Registrato il "+r.quando+": "+SCELTO.sigla+", "+litri.replace(".",",")+" litri. Grazie!","ok");
+    if(typeof r.livello==="number") CIST={livello:r.livello,agg:"ultimo rifornimento: "+r.quando};
+    esito("Registrato il "+r.quando+": "+SCELTO.sigla+", "+litri.replace(".",",")+" litri. In cisterna restano "+fmt(CIST.livello)+" L. Grazie!","ok");
     $("#lett").value=""; $("#litri").value=""; $("#nota").value=""; livello();
   }).catch(function(){ b.disabled=false; esito("Nessuna connessione: non salvato, riprova quando c'è campo.","ko"); });
 }
 $("#litri").addEventListener("input",livello); $("#lett").addEventListener("input",function(){ this.value=this.value.replace(/\D/g,""); });
 $("#registra").onclick=registra; $("#esci").onclick=esci;
 accesso("Rifornimento gasolio","rifornimento",function(r){
-  MEZZI=r?r.mezzi:DEMO; if(r){ $("#esci").hidden=false; $("#sotto").textContent="Cisterna NCB · "+r.nome; }
-  else { $("#modo").hidden=false; $("#modo").textContent="Anteprima: muletti e furgoni sono quelli veri. Niente viene salvato finché non colleghiamo il foglio Google."; }
+  MEZZI=r?r.mezzi:DEMO; CIST=(r&&r.cisterna&&typeof r.cisterna.livello==="number")?{livello:r.cisterna.livello,agg:r.cisterna.agg||""}:cistLocale(); if(r){ $("#esci").hidden=false; $("#sotto").textContent="Cisterna NCB · "+r.nome; }
+  else { $("#modo").hidden=false; $("#modo").textContent="Anteprima: muletti e furgoni sono quelli veri. Finché non colleghiamo il foglio Google i rifornimenti non vengono salvati, ma il conteggio della cisterna resta su questo telefono."; }
   disegnaMezzi(); livello();
 });
 
