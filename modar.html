@@ -113,6 +113,7 @@ body.con-barra .esito{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .dialogo{width:100%;max-width:440px;background:var(--carta);color:var(--testo);border-radius:16px;padding:18px;border-top:8px solid var(--giallo)}
 .dialogo h3{font-size:26px;margin-bottom:6px}.dialogo p{margin:0 0 12px;color:var(--testo-2)}
 .dialogo input{width:100%;min-height:54px;border:2px solid var(--riga);border-radius:12px;background:var(--fondo);color:var(--testo);font:600 18px "Barlow",sans-serif;padding:0 12px;margin-bottom:12px}
+.dialogo ul{margin:0 0 14px;padding-left:20px;display:grid;gap:8px;max-height:46vh;overflow:auto}.dialogo li{line-height:1.3}
 .dlg-az{display:flex;gap:10px}.dlg-az .btn{flex:1}.btn.rosso{background:var(--rosso);border-color:var(--rosso)}
 </style>
 </head>
@@ -149,7 +150,7 @@ body.con-barra .esito{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 </main>
 <div class="barra" id="barra" hidden><span id="barra-n"></span><button type="button" id="barra-vai">Controlla e crea ↓</button></div>
 <div class="esito" id="esito" role="status" aria-live="polite"></div>
-<div class="velo" id="velo" hidden><div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h3 id="dlg-t"></h3><p id="dlg-p"></p><input id="dlg-in" type="text" autocomplete="off"><div class="dlg-az"><button type="button" class="btn sec" id="dlg-no">Annulla</button><button type="button" class="btn" id="dlg-ok">OK</button></div></div></div>
+<div class="velo" id="velo" hidden><div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h3 id="dlg-t"></h3><p id="dlg-p"></p><ul id="dlg-l" hidden></ul><input id="dlg-in" type="text" autocomplete="off"><div class="dlg-az"><button type="button" class="btn sec" id="dlg-no">Annulla</button><button type="button" class="btn" id="dlg-ok">OK</button></div></div></div>
 
 <script>
 (function(){
@@ -222,7 +223,7 @@ function dataIt(iso){ if(!iso) return ""; var p=iso.split("-"); return p[2]+"/"+
 function righeLavoro(l){ var t=[l.nome.toUpperCase()]; if(l.caldo) t.push("ATTIVITA' A CALDO"); if(l.quota) t.push("LAVORO IN QUOTA"); if(l.anticaduta) t.push("UTILIZZO DPI ANTICADUTA"); (l.note||"").split("\n").forEach(function(x){ x=x.trim(); if(x) t.push(x.toUpperCase()); }); return t.join("\n\n"); }
 function nLinee(txt,charsW){ return String(txt).split("\n").reduce(function(s,p){ return s+Math.max(1,Math.ceil(p.length/charsW)); },0); }
 function creaModAR(ExcelJS, doc, logoBuf){
-  var rep=doc.reparto, wb=new ExcelJS.Workbook(), ws=wb.addWorksheet("ATT",{pageSetup:{paperSize:9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:0.4,right:0.4,top:0.5,bottom:0.5,header:0.2,footer:0.2},printTitlesRow:"1:3"}});
+  var rep=doc.reparto, wb=new ExcelJS.Workbook(), ws=wb.addWorksheet("ATT",{pageSetup:{paperSize:9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:0.4,right:0.4,top:0.5,bottom:0.55,header:0.2,footer:0.25},printTitlesRow:"1:3"}});
   var W=[30,26,34,52,36]; ws.columns=W.map(function(w){return {width:w}});
   var F={name:"Arial",size:9}, FB={name:"Arial",size:9,bold:true}, B={style:"thin",color:{argb:"FF000000"}}, BR={top:B,left:B,bottom:B,right:B};
   function cel(r,c,v,f,al){ var x=ws.getCell(r,c); x.value=v; x.font=f||F; x.alignment=Object.assign({vertical:"middle",wrapText:true},al||{}); x.border=BR; return x; }
@@ -269,6 +270,7 @@ function creaModAR(ExcelJS, doc, logoBuf){
   for(var q=0;q<nOp;q++){ vuota(r,24); r++; }
   while(ia<att.length){ vuota(r,20); r++; }
   ws.pageSetup.printArea="A1:E"+(r-1);
+  ws.headerFooter.oddFooter="&R&8Pag. &P di &N"; ws.headerFooter.evenFooter="&R&8Pag. &P di &N";
   return wb;
 }
 function nomeFileModAR(doc){ var q=doc.dal.split("-");
@@ -312,6 +314,7 @@ function creaPdfModAR(jsPDF, doc, logoDataUrl){
   for(var q=0;q<nOpP;q++) corpo.push([nx(),{content:"",styles:{minCellHeight:9}},""]);
   while(ip<att.length) corpo.push([nx(),"",""]);
   pdf.autoTable({startY:pdf.lastAutoTable.finalY,margin:{left:M,right:M},theme:"grid",styles:stile,columnStyles:{0:{cellWidth:W[0]},1:{cellWidth:W[1]+W[2]},2:{cellWidth:W[3]+W[4]}},body:corpo,rowPageBreak:"avoid"});
+  var np=pdf.getNumberOfPages(); for(var pg=1;pg<=np;pg++){ pdf.setPage(pg); pdf.setFont("helvetica","normal"); pdf.setFontSize(7.5); pdf.setTextColor(0,0,0); pdf.text("Pag. "+pg+" di "+np,PW-M,PH-4.5,{align:"right"}); }
   return pdf;
 }
 /* ===== lettura DUVRI / GANTT Tenaris: righe con DELFAPI SRL ===== */
@@ -407,7 +410,7 @@ function esito(t,c,az){ var e=$("#esito"); clearTimeout(ESITO_T); e.className="e
   if(c!=="ko"&&!/…$/.test(t)) ESITO_T=setTimeout(function(){ e.className="esito"; },az?9000:6500); }
 /* finestra di domanda dentro la pagina: funziona anche dove il browser blocca le finestrelle */
 function chiedi(o){ return new Promise(function(fine){ var v=$("#velo"), inp=$("#dlg-in"), ok=$("#dlg-ok"), no=$("#dlg-no");
-  $("#dlg-t").textContent=o.titolo; $("#dlg-p").textContent=o.testo||""; $("#dlg-p").hidden=!o.testo; inp.hidden=!o.campo; inp.value=o.valore||""; inp.placeholder=o.segnaposto||"";
+  $("#dlg-t").textContent=o.titolo; $("#dlg-p").textContent=o.testo||""; $("#dlg-p").hidden=!o.testo; var ul=$("#dlg-l"); ul.hidden=!(o.lista&&o.lista.length); ul.innerHTML=""; (o.lista||[]).forEach(function(t){ var li=document.createElement("li"); li.textContent=t; ul.appendChild(li); }); no.textContent=o.no||"Annulla"; inp.hidden=!o.campo; inp.value=o.valore||""; inp.placeholder=o.segnaposto||"";
   ok.textContent=o.ok||"OK"; ok.className="btn"+(o.pericolo?" rosso":""); v.hidden=false; (o.campo?inp:ok).focus();
   function chiudi(r){ v.hidden=true; ok.onclick=no.onclick=v.onclick=inp.onkeydown=null; document.removeEventListener("keydown",esc2); fine(r); }
   function esc2(e){ if(e.key==="Escape") chiudi(o.campo?null:false); }
@@ -469,6 +472,20 @@ function controlla(){
   if(s) return "«"+s.nome+"» usa saldatrice o cannello: va segnato ATTIVITÀ A CALDO.";
   return "";
 }
+var ATT_OK="";
+function attenzioni(){ var a=[];
+  DOC.lavori.forEach(function(l){ var n="«"+l.nome+"»";
+    if(l.nuovo) a.push(n+" arriva dal DUVRI e non era in libreria: controlla avvertenze e attrezzature.");
+    if(l.quota&&l.attr.indexOf("CI")<0) a.push(n+" è in quota ma tra le attrezzature non c'è la cintura di sicurezza.");
+    if(l.quota&&!l.anticaduta) a.push(n+" è in quota ma non è segnato «DPI anticaduta».");
+    if(mioLavoro(l)&&l.attr.join()==="UM"&&!l.caldo&&!l.quota&&!l.anticaduta&&!(l.note||"").trim()) a.push(n+" ha solo gli utensili manuali e nessuna avvertenza: manca qualcosa?"); });
+  if(DOC.duvri&&new Date(DOC.duvri+"T12:00:00").getDay()!==5) a.push("La data del DUVRI ("+dataIt(DOC.duvri)+") non è un venerdì.");
+  if(DOC.duvri&&DOC.dal&&DOC.duvri>DOC.dal) a.push("La data del DUVRI è dopo l'inizio dei lavori.");
+  if(DOC.dal&&DOC.al&&(new Date(DOC.al)-new Date(DOC.dal))/864e5>7) a.push("Il periodo dal "+dataIt(DOC.dal)+" al "+dataIt(DOC.al)+" è più lungo di una settimana.");
+  return a; }
+function conAttenzioni(poi){ var a=attenzioni(), firma=JSON.stringify(DOC);
+  if(!a.length||firma===ATT_OK) return poi();
+  chiedi({titolo:a.length===1?"Un punto da controllare":a.length+" punti da controllare",testo:"Non bloccano il file: se è giusto così, vai avanti.",lista:a,ok:"È giusto così, continua",no:"Torno a sistemare"}).then(function(si){ if(si){ ATT_OK=firma; poi(); } }); }
 function caricaExcelJS(){ return window.ExcelJS?Promise.resolve():new Promise(function(ok,ko){ var s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"; s.onload=ok; s.onerror=ko; document.head.appendChild(s); }); }
 var LOGO_URL=null, PDF_PRONTO=false;
 function carica(src){ return new Promise(function(ok,ko){ var s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=ko; document.head.appendChild(s); }); }
@@ -534,9 +551,10 @@ document.querySelectorAll("#rep button").forEach(function(b){ b.onclick=function
 $("#scrivi").onclick=function(){ chiedi({titolo:"Nuovo lavoro",testo:"Scrivi il nome del lavoro: resta salvato in libreria per le prossime volte.",campo:true,valore:$("#cerca-lav").value.trim(),segnaposto:"Es. Sostituzione flessibile T3",ok:"Aggiungi"}).then(aggiungiNuovo); };
 $("#barra-vai").onclick=function(){ $("#col-b").scrollIntoView({behavior:"smooth",block:"start"}); };
 window.addEventListener("resize",function(){ document.body.classList.toggle("con-barra",!$("#barra").hidden&&window.innerWidth<1000); });
-$("#crea").onclick=crea;
+$("#crea").onclick=function(){ var err=controlla(); if(err) return esito(err,"ko"); conAttenzioni(crea); };
 $("#cerca-lav").addEventListener("input",function(){ disegna(); });
-$("#condividi").onclick=function(){
+$("#condividi").onclick=function(){ var err=controlla(); if(err){ esito(err,"ko"); return; } conAttenzioni(faiPdf); };
+function faiPdf(){
   var err=controlla(); if(err){ esito(err,"ko");  return; }
   if(!PDF_PRONTO){ esito("Un attimo: preparo il PDF, poi premi di nuovo.","info");  preparaPdf().then(function(){ esito("Pronto: premi di nuovo «Manda su WhatsApp».","ok"); }).catch(function(){ esito("Serve la connessione la prima volta.","ko"); }); return; }
   var pdf=creaPdfModAR(window.jspdf.jsPDF,DOC,LOGO_URL), nome=nomeFileModAR(DOC).replace(/\.xlsx$/,".pdf");
