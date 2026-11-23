@@ -75,6 +75,45 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .cerca-lav{width:100%;min-height:50px;border:2px solid var(--riga);border-radius:12px;background:var(--carta);color:var(--testo);font:17px "Barlow",sans-serif;padding:0 14px;margin-bottom:8px}
 .libr .nuovo-da-cerca{border-left-color:var(--ok);border-style:dashed;color:var(--ok)}
 .vuoto{color:var(--testo-2);text-align:center;padding:20px}
+
+/* ===== interfaccia 2 ===== */
+.strumenti *{box-sizing:border-box}#col-b{scroll-margin-top:84px}.date label span small{font-weight:400;color:var(--testo-2)}
+.testata-in,.pagina{max-width:1180px}
+.pagina{padding-bottom:110px}
+@media (min-width:1000px){.pagina{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start;padding-bottom:40px}
+  .col-b{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;padding:0 6px 10px 2px;scrollbar-width:thin}
+  .barra{display:none!important}}
+.col .passo:first-child,.col .avviso+.passo{margin-top:4px}
+.date{grid-template-columns:1fr 1fr 1fr;align-items:end;margin-bottom:10px}
+@media (max-width:520px){.date{grid-template-columns:1fr 1fr}.date label:last-child{grid-column:1/-1}}
+.date label{min-width:0}.date label small{display:inline;margin-left:4px}.date input{width:100%;min-width:0}
+.carica{margin-bottom:4px;padding:10px 12px}
+.cerca-riga{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}.cerca-riga .cerca-lav{flex:1;min-width:0;margin:0}
+.cerca-riga .btn{flex:0 0 auto;min-height:50px;padding:0 14px;white-space:nowrap}
+.libr button{position:relative}.libr button.usato{opacity:1;background:color-mix(in srgb,var(--ok) 12%,var(--carta));border-color:var(--ok)}
+.libr button.usato::after{content:"✓";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--ok);font-weight:700}
+.libr .tess>button.usato::after{right:36px}
+.libr button:hover{border-color:var(--blu)}
+.strumenti{margin-top:16px;border:1px solid var(--riga);border-radius:12px;background:var(--carta);padding:4px 12px}
+.strumenti summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--blu)}.strumenti[open]{padding-bottom:12px}
+.btn.piccolo{min-height:44px;font-size:15px;width:100%;margin-top:8px}
+.lav{border-left:8px solid var(--blu)}
+.lav-t{align-items:flex-start}.lav-t textarea{flex:1;min-width:0;min-height:40px;border:0;border-bottom:2px solid var(--riga);background:transparent;color:var(--testo);font:700 20px/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase;resize:none;overflow:hidden;padding:6px 0;field-sizing:content}
+.lav-t textarea:focus{border-bottom-color:var(--blu);outline:0}
+.chip{min-height:38px;padding:0 11px}
+.vuoto-lav{border:2px dashed var(--riga);border-radius:14px;padding:26px 16px;text-align:center;color:var(--testo-2)}.vuoto-lav b{display:block;font:700 22px "Barlow Condensed",sans-serif;color:var(--testo);margin-bottom:4px}
+.svuota{color:var(--testo-2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.esito{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:min(560px,calc(100vw - 24px));margin:0;box-shadow:0 8px 28px rgba(0,0,0,.28);border:2px solid transparent;display:none;align-items:center;gap:10px}
+.esito.on{display:flex}.esito span{flex:1}.esito.ok{border-color:#1e7a3a}.esito.ko{border-color:#b4231a}.esito.info{background:var(--carta);color:var(--testo);border-color:var(--riga)}
+.esito button{flex:0 0 auto;border:0;border-radius:8px;background:rgba(0,0,0,.12);padding:8px 12px;font-weight:700}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;gap:10px;background:var(--blu-scuro);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));font-weight:700}
+.barra[hidden]{display:none}.barra span{flex:1}.barra button{border:0;border-radius:10px;background:var(--giallo);color:#141414;font-weight:700;min-height:46px;padding:0 14px}
+body.con-barra .esito{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.velo{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}.velo[hidden]{display:none}
+.dialogo{width:100%;max-width:440px;background:var(--carta);color:var(--testo);border-radius:16px;padding:18px;border-top:8px solid var(--giallo)}
+.dialogo h3{font-size:26px;margin-bottom:6px}.dialogo p{margin:0 0 12px;color:var(--testo-2)}
+.dialogo input{width:100%;min-height:54px;border:2px solid var(--riga);border-radius:12px;background:var(--fondo);color:var(--testo);font:600 18px "Barlow",sans-serif;padding:0 12px;margin-bottom:12px}
+.dlg-az{display:flex;gap:10px}.dlg-az .btn{flex:1}.btn.rosso{background:var(--rosso);border-color:var(--rosso)}
 </style>
 </head>
 <body>
@@ -84,29 +123,33 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
   <button class="esci" id="esci" hidden>Esci</button>
 </div></header>
 <main class="pagina">
-  <div class="avviso" id="modo" hidden></div>
-  <label class="carica"><input type="file" id="duvri-file" accept="application/pdf,.pdf" hidden><span>📄 Carica DUVRI / GANTT (PDF)</span><small>trova da solo i lavori Delfapi</small></label>
-  <div class="rep" id="rep"><button data-r="forno">Campata forno</button><button data-r="cco1">CCO1</button><button data-r="fas_exp">FAS Expander</button><button data-r="fas_lv">FAS Linea veloce</button></div>
-  <div class="date">
-    <label>Dal <input type="date" id="dal"></label>
-    <label>Al <small>(facoltativo)</small> <input type="date" id="al"></label>
-    <label class="tutta">Data del DUVRI Tenaris <input type="date" id="duvri"></label>
-  </div>
+  <section class="col col-a">
+    <div class="avviso" id="modo" hidden></div>
+    <h2 class="passo"><span>1</span> Reparto e date</h2>
+    <div class="rep" id="rep"><button data-r="forno">Campata forno</button><button data-r="cco1">CCO1</button><button data-r="fas_exp">FAS Expander</button><button data-r="fas_lv">FAS Linea veloce</button></div>
+    <div class="date">
+      <label>Dal <input type="date" id="dal"></label>
+      <label><span>Al <small>(facoltativo)</small></span><input type="date" id="al"></label>
+      <label>DUVRI Tenaris del <input type="date" id="duvri"></label>
+    </div>
+    <label class="carica"><input type="file" id="duvri-file" accept="application/pdf,.pdf" hidden><span>📄 Carica DUVRI / GANTT (PDF)</span><small>trova da solo i lavori Delfapi e le date</small></label>
 
-  <h2 class="passo"><span>1</span> Aggiungi i lavori</h2>
-  <p class="aiuto">Tocca un lavoro della libreria oppure scrivilo tu.</p>
-  <input class="cerca-lav" id="cerca-lav" type="search" placeholder="🔍 Cerca un lavoro (es. volta, clappa, motore)…" aria-label="Cerca un lavoro">
-  <div class="libr" id="libr"></div>
-  <button class="btn sec scrivi" id="scrivi">✏️ Scrivi un lavoro</button>
-
-  <h2 class="passo"><span>2</span> Controlla ogni lavoro <small id="n-lav"></small></h2>
-  <div id="lavori"></div>
-
-  <div class="azioni"><button class="btn verde" id="crea">Crea il file Excel</button><button class="btn wa" id="condividi">Manda su WhatsApp (PDF)</button></div>
-  <button class="svuota" id="svuota">Ricomincia da capo</button>
-  <div class="esito" id="esito"></div>
-  <a class="torna" href="./">‹ Torna a Procedure e sicurezza</a>
+    <h2 class="passo"><span>2</span> Scegli i lavori</h2>
+    <div class="cerca-riga"><input class="cerca-lav" id="cerca-lav" type="search" placeholder="🔍 Cerca un lavoro (es. volta, clappa, motore)…" aria-label="Cerca un lavoro"><button class="btn sec" id="scrivi" type="button">＋ Nuovo lavoro</button></div>
+    <p class="aiuto">Tocca una tessera per aggiungerla. Bordo verde = lavori scritti da te (la × li toglie dalla libreria).</p>
+    <div class="libr" id="libr"></div>
+  </section>
+  <section class="col col-b" id="col-b">
+    <h2 class="passo"><span>3</span> Controlla e crea <small id="n-lav"></small></h2>
+    <div id="lavori"></div>
+    <div class="azioni"><button class="btn verde" id="crea">Crea il file Excel</button><button class="btn wa" id="condividi">Manda su WhatsApp (PDF)</button></div>
+    <button class="svuota" id="svuota" type="button">↺ Ricomincia da capo</button>
+    <a class="torna" href="./">‹ Torna a Procedure e sicurezza</a>
+  </section>
 </main>
+<div class="barra" id="barra" hidden><span id="barra-n"></span><button type="button" id="barra-vai">Controlla e crea ↓</button></div>
+<div class="esito" id="esito" role="status" aria-live="polite"></div>
+<div class="velo" id="velo" hidden><div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h3 id="dlg-t"></h3><p id="dlg-p"></p><input id="dlg-in" type="text" autocomplete="off"><div class="dlg-az"><button type="button" class="btn sec" id="dlg-no">Annulla</button><button type="button" class="btn" id="dlg-ok">OK</button></div></div></div>
 
 <script>
 (function(){
@@ -348,16 +391,35 @@ var ICONE={UM:"🔧",UE:"🔌",SA:"⚡",CA:"🔥",CI:"🦺",CP:"🏗️",CD:"�
 var NOMI_A={UM:"Utensili manuali",UE:"Utensili elettrici",SA:"Saldatrice",CA:"Cannello",CI:"Cintura di sicurezza",CP:"Carroponte (gruista Tenaris)",CD:"Carroponte (gruista Delfapi)",PA:"Pompa aria compressa",PM:"Pompa manuale"};
 var DOC={reparto:"forno",dal:"",al:"",duvri:"",lavori:[]}, ULTIMO=null;
 function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim(); }
-function salva(){ try{ localStorage.setItem("mar-bozza",JSON.stringify(DOC)); }catch(e){} ricordaLavori(); }
+function salva(){ try{ localStorage.setItem("mar-bozza",JSON.stringify(DOC)); var z=bozze(); z[DOC.reparto]=DOC; localStorage.setItem("mar-bozze",JSON.stringify(z)); }catch(e){} ricordaLavori(); }
+function bozze(){ try{ return JSON.parse(localStorage.getItem("mar-bozze")||"{}"); }catch(e){ return {}; } }
 /* ogni lavoro scritto a mano resta in libreria (nome, avvertenze, attrezzature) e si aggiorna quando lo cambi */
 function ricordaLavori(){ if(!DOC||!DOC.lavori) return; var p=personali(), L=p[DOC.reparto]=p[DOC.reparto]||[], cambiato=false;
-  DOC.lavori.forEach(function(l){ var n=norm(l.nome); if(!n||n==="lavoro") return;
+  DOC.lavori.forEach(function(l){ var n=norm(l.nome); if(!n||n==="lavoro"||l.nolib) return;
     if((LIBRERIA[DOC.reparto]||[]).some(function(y){return norm(y.nome)===n})) return;
     var k=-1; L.forEach(function(y,j){ if(norm(y.nome)===n) k=j; }); var c=copia(l);
     if(k<0){ L.push(c); cambiato=true; } else if(JSON.stringify(L[k])!==JSON.stringify(c)){ L[k]=c; cambiato=true; } });
   if(cambiato){ try{ localStorage.setItem("mar-libreria",JSON.stringify(p)); }catch(e){} } }
 function mioLavoro(l){ return !(LIBRERIA[DOC.reparto]||[]).some(function(y){return norm(y.nome)===norm(l.nome)}); }
-function esito(t,c){ var e=$("#esito"); e.className="esito on "+c; e.textContent=t; }
+var ESITO_T=null, REP_NOME={forno:"Campata forno",cco1:"CCO1",fas_exp:"FAS Expander",fas_lv:"FAS Linea veloce"};
+function esito(t,c,az){ var e=$("#esito"); clearTimeout(ESITO_T); e.className="esito on "+c; e.innerHTML="<span></span>"; e.firstChild.textContent=t;
+  var b=document.createElement("button"); b.type="button"; b.textContent=az?az.testo:"×"; b.setAttribute("aria-label",az?az.testo:"Chiudi"); b.onclick=function(){ e.className="esito"; if(az) az.fn(); }; e.appendChild(b);
+  if(c!=="ko"&&!/…$/.test(t)) ESITO_T=setTimeout(function(){ e.className="esito"; },az?9000:6500); }
+/* finestra di domanda dentro la pagina: funziona anche dove il browser blocca le finestrelle */
+function chiedi(o){ return new Promise(function(fine){ var v=$("#velo"), inp=$("#dlg-in"), ok=$("#dlg-ok"), no=$("#dlg-no");
+  $("#dlg-t").textContent=o.titolo; $("#dlg-p").textContent=o.testo||""; $("#dlg-p").hidden=!o.testo; inp.hidden=!o.campo; inp.value=o.valore||""; inp.placeholder=o.segnaposto||"";
+  ok.textContent=o.ok||"OK"; ok.className="btn"+(o.pericolo?" rosso":""); v.hidden=false; (o.campo?inp:ok).focus();
+  function chiudi(r){ v.hidden=true; ok.onclick=no.onclick=v.onclick=inp.onkeydown=null; document.removeEventListener("keydown",esc2); fine(r); }
+  function esc2(e){ if(e.key==="Escape") chiudi(o.campo?null:false); }
+  ok.onclick=function(){ chiudi(o.campo?inp.value.trim():true); }; no.onclick=function(){ chiudi(o.campo?null:false); };
+  v.onclick=function(e){ if(e.target===v) chiudi(o.campo?null:false); }; inp.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); ok.onclick(); } };
+  document.addEventListener("keydown",esc2); }); }
+function aggiungiNuovo(t){ t=String(t||"").replace(/\s+/g," ").trim(); if(!t) return;
+  var gia=libreria().filter(function(y){return norm(y.nome)===norm(t)})[0];
+  if(DOC.lavori.some(function(l){return norm(l.nome)===norm(t)})) return esito("«"+t+"» è già nell'elenco dei lavori.","info");
+  DOC.lavori.push(gia?copia(gia):{nome:t,caldo:false,quota:false,anticaduta:false,note:"",attr:["UM"]}); $("#cerca-lav").value=""; salva(); disegna();
+  esito(gia?"Aggiunto dalla libreria: "+gia.nome:"Aggiunto e salvato in libreria: ora segna avvertenze e attrezzature.","ok"); vaiUltimo(); }
+function vaiUltimo(){ setTimeout(function(){ var c=document.querySelectorAll(".lav"); if(c.length&&window.innerWidth>=1000) c[c.length-1].scrollIntoView({block:"nearest",behavior:"smooth"}); },60); }
 function personali(){ try{ return JSON.parse(localStorage.getItem("mar-libreria")||"{}"); }catch(e){ return {}; } }
 function libreria(){ var p=personali()[DOC.reparto]||[]; return (LIBRERIA[DOC.reparto]||[]).concat(p.filter(function(x){ return !LIBRERIA[DOC.reparto].some(function(y){return y.nome.toLowerCase()===x.nome.toLowerCase()}); })); }
 function copia(l){ return {nome:l.nome,caldo:!!l.caldo,quota:!!l.quota,anticaduta:!!l.anticaduta,note:l.note||"",attr:(l.attr||["UM"]).slice()}; }
@@ -368,19 +430,27 @@ function disegna(){
   var vis=lib.map(function(l,i){return {l:l,i:i}}).filter(function(x){ var n=norm(x.l.nome+" "+(x.l.note||"")); return parole.every(function(p){ return n.indexOf(p)>=0; }); });
   $("#libr").innerHTML=vis.map(function(x){ var b='<button data-i="'+x.i+'" class="'+(usati.indexOf(x.l.nome.toLowerCase())>=0?"usato":"")+'">'+esc(x.l.nome)+'</button>'; return mioLavoro(x.l)?'<span class="tess">'+b+'<button class="via" data-via="'+x.i+'" aria-label="Togli dalla libreria" title="Togli dalla libreria">×</button></span>':b; }).join("")+
     (q&&!vis.length?'<button class="nuovo-da-cerca" id="da-cerca">+ Aggiungi «'+esc($("#cerca-lav").value.trim())+'» come lavoro nuovo</button>':'');
-  document.querySelectorAll("#libr button[data-i]").forEach(function(b){ b.onclick=function(){ var l=lib[+b.dataset.i]; DOC.lavori.push(copia(l)); $("#cerca-lav").value=""; salva(); disegna(); esito("Aggiunto: "+l.nome,"ok"); }; });
-  document.querySelectorAll("#libr [data-via]").forEach(function(b){ b.onclick=function(){ var l=lib[+b.dataset.via]; if(!confirm("Togliere «"+l.nome+"» dalla libreria?")) return; var p=personali(); p[DOC.reparto]=(p[DOC.reparto]||[]).filter(function(y){ return norm(y.nome)!==norm(l.nome); }); try{ localStorage.setItem("mar-libreria",JSON.stringify(p)); }catch(e){} disegna(); esito("Tolto dalla libreria: "+l.nome,"info"); }; });
-  if($("#da-cerca")) $("#da-cerca").onclick=function(){ var t=$("#cerca-lav").value.trim(); DOC.lavori.push({nome:t,caldo:false,quota:false,anticaduta:false,note:"",attr:["UM"]}); $("#cerca-lav").value=""; salva(); disegna(); esito("Aggiunto e salvato in libreria: ora tocca le avvertenze e le attrezzature giuste. La prossima volta lo trovi con la ricerca.","ok"); };
+  document.querySelectorAll("#libr button[data-i]").forEach(function(b){ b.onclick=function(){ var l=lib[+b.dataset.i];
+      if(DOC.lavori.some(function(y){return norm(y.nome)===norm(l.nome)})) return esito("«"+l.nome+"» è già nell'elenco dei lavori.","info");
+      DOC.lavori.push(copia(l)); $("#cerca-lav").value=""; salva(); disegna(); esito("Aggiunto: "+l.nome,"ok"); vaiUltimo(); }; });
+  document.querySelectorAll("#libr [data-via]").forEach(function(b){ b.onclick=function(){ var l=lib[+b.dataset.via];
+    chiedi({titolo:"Togliere dalla libreria?",testo:"«"+l.nome+"» non comparirà più tra le tessere. I Mod. A.R. già creati non cambiano.",ok:"Togli",pericolo:true}).then(function(si){ if(!si) return;
+      var p=personali(); p[DOC.reparto]=(p[DOC.reparto]||[]).filter(function(y){ return norm(y.nome)!==norm(l.nome); }); try{ localStorage.setItem("mar-libreria",JSON.stringify(p)); }catch(e){}
+      DOC.lavori.forEach(function(x){ if(norm(x.nome)===norm(l.nome)) x.nolib=true; }); salva(); disegna(); esito("Tolto dalla libreria: "+l.nome,"info"); }); }; });
+  if($("#da-cerca")) $("#da-cerca").onclick=function(){ aggiungiNuovo($("#cerca-lav").value); };
   $("#n-lav").textContent=DOC.lavori.length?DOC.lavori.length+(DOC.lavori.length===1?" lavoro":" lavori"):"";
   $("#lavori").innerHTML=DOC.lavori.length?DOC.lavori.map(function(l,i){
     var f=[["caldo","🔥 Attività a caldo"],["quota","🪜 Lavoro in quota"],["anticaduta","🦺 DPI anticaduta"]];
-    return '<div class="lav"><div class="lav-t"><input data-i="'+i+'" value="'+esc(l.nome)+'" aria-label="Nome del lavoro"><button data-su="'+i+'" aria-label="Sposta su">↑</button><button class="x" data-x="'+i+'" aria-label="Togli">×</button></div>'+(l.nuovo?'<span class="badge">Nuovo dal DUVRI: controlla avvertenze e attrezzature</span>':'')+
+    return '<div class="lav"><div class="lav-t"><textarea rows="1" data-i="'+i+'" aria-label="Nome del lavoro">'+esc(l.nome)+'</textarea><button data-su="'+i+'" aria-label="Sposta su">↑</button><button class="x" data-x="'+i+'" aria-label="Togli">×</button></div>'+(l.nuovo?'<span class="badge">Nuovo dal DUVRI: controlla avvertenze e attrezzature</span>':'')+
       '<div class="lab">Avvertenze</div><div class="chips">'+f.map(function(x){ return '<button class="chip f'+(l[x[0]]?" on":"")+'" data-i="'+i+'" data-f="'+x[0]+'">'+x[1]+'</button>'; }).join("")+'</div>'+
       '<div class="lab">Attrezzature usate</div><div class="chips">'+Object.keys(NOMI_A).filter(function(k){ return k!=="CD"||/^fas/.test(DOC.reparto)||l.attr.indexOf("CD")>=0; }).map(function(k){ return '<button class="chip a'+(l.attr.indexOf(k)>=0?" on":"")+'" data-i="'+i+'" data-a="'+k+'"><span class="e">'+ICONE[k]+'</span>'+NOMI_A[k]+'</button>'; }).join("")+'</div>'+
       '<textarea class="nota" data-i="'+i+'" placeholder="Altre indicazioni (es. PRIMA DI SALIRE A PIANO EBT, AVERE CONFERMA DA REFERENTE TENARIS)">'+esc(l.note||"")+'</textarea></div>';
-  }).join(""):'<div class="vuoto">Ancora nessun lavoro.</div>';
-  document.querySelectorAll(".lav-t input").forEach(function(x){ x.onchange=function(){ DOC.lavori[+x.dataset.i].nome=x.value.trim()||"LAVORO"; salva(); }; });
-  document.querySelectorAll(".lav-t .x").forEach(function(b){ b.onclick=function(){ if(confirm("Togliere questo lavoro?")){ DOC.lavori.splice(+b.dataset.x,1); salva(); disegna(); } }; });
+  }).join(""):'<div class="vuoto-lav"><b>Ancora nessun lavoro</b>Tocca una tessera della libreria oppure «＋ Nuovo lavoro».</div>';
+  var nb=DOC.lavori.length; $("#barra").hidden=!nb; document.body.classList.toggle("con-barra",!!nb&&window.innerWidth<1000); $("#barra-n").textContent=nb+(nb===1?" lavoro":" lavori")+" · "+REP_NOME[DOC.reparto];
+  document.querySelectorAll(".lav-t textarea").forEach(function(x){ var alt=function(){ x.style.height="auto"; x.style.height=x.scrollHeight+"px"; }; alt(); x.oninput=alt; });
+  document.querySelectorAll(".lav-t textarea").forEach(function(x){ x.onchange=function(){ DOC.lavori[+x.dataset.i].nome=x.value.replace(/\s+/g," ").trim()||"LAVORO"; salva(); disegna(); }; x.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); x.blur(); } }; });
+  document.querySelectorAll(".lav-t .x").forEach(function(b){ b.onclick=function(){ var i=+b.dataset.x, tolto=DOC.lavori.splice(i,1)[0]; salva(); disegna();
+      esito("Tolto: "+tolto.nome,"info",{testo:"Annulla",fn:function(){ DOC.lavori.splice(Math.min(i,DOC.lavori.length),0,tolto); salva(); disegna(); }}); }; });
   document.querySelectorAll("[data-su]").forEach(function(b){ b.onclick=function(){ var i=+b.dataset.su; if(i>0){ var t=DOC.lavori[i-1]; DOC.lavori[i-1]=DOC.lavori[i]; DOC.lavori[i]=t; salva(); disegna(); } }; });
   document.querySelectorAll(".chip.f").forEach(function(b){ b.onclick=function(){ var l=DOC.lavori[+b.dataset.i]; delete l.nuovo; l[b.dataset.f]=!l[b.dataset.f]; salva(); disegna(); }; });
   document.querySelectorAll(".chip.a").forEach(function(b){ b.onclick=function(){ var l=DOC.lavori[+b.dataset.i], k=b.dataset.a, p=l.attr.indexOf(k); delete l.nuovo;
@@ -422,17 +492,18 @@ function riempiDaDuvri(rep){ var L=DUVRI_LETTO&&DUVRI_LETTO[rep]; if(!L||!L.leng
   if(!DOC.duvri) DOC.duvri=venerdiPrima(DOC.dal);
   ["dal","al","duvri"].forEach(function(k){ $("#"+k).value=DOC[k]||""; }); salva(); disegna(); return true; }
 $("#duvri-file").onchange=function(){ var f=this.files&&this.files[0]; this.value=""; if(!f) return;
-  esito("Leggo il DUVRI…","info"); $("#esito").scrollIntoView({block:"center"});
+  esito("Leggo il DUVRI…","info");
   Promise.all([caricaPdfJs(),f.arrayBuffer()]).then(function(x){ return righePdf(x[1]); }).then(function(righe){
     var lib={forno:LIBRERIA.forno.concat((personali().forno||[])),cco1:LIBRERIA.cco1.concat((personali().cco1||[]))};
     DUVRI_LETTO=leggiDuvri(righe,lib); var m=/(\d{4})-(\d{2})-(\d{2})/.exec(f.name); DUVRI_LETTO.data=m?m[1]+"-"+m[2]+"-"+m[3]:"";
     var nf=DUVRI_LETTO.forno.length, nc=DUVRI_LETTO.cco1.length;
     if(!nf&&!nc){ var testo=righe.join(" ").length; return esito(testo<200?"Questo PDF è una fotografia dello schermo (come i GANTT FAS): non contiene testo da leggere. Inserisci i lavori con la ricerca qui sotto.":"Nel PDF non ho trovato righe con DELFAPI SRL. È il DUVRI giusto?","ko"); }
-    if(DOC.lavori.length&&!confirm("Sostituisco i lavori già inseriti con quelli del DUVRI?")) return;
+    return (DOC.lavori.length?chiedi({titolo:"Sostituire i lavori?",testo:"Metto i lavori letti dal DUVRI al posto di quelli già inseriti.",ok:"Sostituisci"}):Promise.resolve(true)).then(function(si){ if(!si) return esito("DUVRI letto, lavori lasciati come erano.","info");
+    var z=bozze(); ["forno","cco1"].forEach(function(r){ if(DUVRI_LETTO[r].length) delete z[r]; }); try{ localStorage.setItem("mar-bozze",JSON.stringify(z)); }catch(e){}
     if(!(DUVRI_LETTO[DOC.reparto]||[]).length) DOC.reparto=nf?"forno":"cco1";
     riempiDaDuvri(DOC.reparto);
     var nuovi=DOC.lavori.filter(function(l){return l.nuovo}).length;
-    esito("Dal DUVRI: "+nf+" lavori campata forno e "+nc+" CCO1 per Delfapi. Ora vedi "+(DOC.reparto==="cco1"?"CCO1":"il forno")+(nc&&nf?"; tocca l'altro reparto per caricare i suoi":"")+". "+(nuovi?nuovi+" lavori non sono in libreria: controlla avvertenze e attrezzature (riquadro giallo).":"")+" Data DUVRI proposta: "+dataIt(DOC.duvri)+" (il venerdì prima): controllala.","ok");
+    esito("Dal DUVRI: "+nf+" lavori campata forno e "+nc+" CCO1 per Delfapi. Ora vedi "+REP_NOME[DOC.reparto]+(nc&&nf?"; tocca l'altro reparto per caricare i suoi":"")+". "+(nuovi?nuovi+" lavori non sono in libreria: controlla avvertenze e attrezzature (riquadro giallo).":"")+" Data DUVRI proposta: "+dataIt(DOC.duvri)+" (il venerdì prima): controllala.","ok"); });
   }).catch(function(){ esito("Non sono riuscito a leggere il PDF (serve la connessione la prima volta).","ko"); });
 };
 function crea(){
@@ -452,21 +523,30 @@ function crea(){
     esito("Creato «"+nome+"»: lo trovi nei Download. Aprilo, controlla l'anteprima di stampa e firmate.","ok");
   }).catch(function(){ b.disabled=false; esito("Non sono riuscito a creare il file: serve la connessione la prima volta.","ko"); });
 }
-document.querySelectorAll("#rep button").forEach(function(b){ b.onclick=function(){ if(DOC.reparto===b.dataset.r) return; var dal=DUVRI_LETTO&&DUVRI_LETTO[b.dataset.r]&&DUVRI_LETTO[b.dataset.r].length; if(DOC.lavori.length&&!dal&&!confirm("Cambiando reparto tolgo i lavori inseriti. Procedo?")) return; DOC.reparto=b.dataset.r; DOC.lavori=[]; if(dal){ riempiDaDuvri(DOC.reparto); esito("Caricati i "+DOC.lavori.length+" lavori "+(DOC.reparto==="cco1"?"CCO1":"del forno")+" dal DUVRI.","ok"); } else { salva(); disegna(); } }; });
-["dal","al","duvri"].forEach(function(k){ $("#"+k).onchange=function(){ DOC[k]=this.value; salva(); }; });
-$("#scrivi").onclick=function(){ var t=(prompt("Scrivi il lavoro da svolgere:")||"").trim(); if(!t) return; DOC.lavori.push({nome:t,caldo:false,quota:false,anticaduta:false,note:"",attr:["UM"]}); salva(); disegna(); esito("Aggiunto e salvato in libreria: ora tocca le avvertenze e le attrezzature giuste. La prossima volta lo trovi con la ricerca.","ok"); setTimeout(function(){ var c=document.querySelectorAll(".lav"); c[c.length-1].scrollIntoView({behavior:"smooth",block:"center"}); },50); };
+document.querySelectorAll("#rep button").forEach(function(b){ b.onclick=function(){ var r=b.dataset.r; if(DOC.reparto===r) return; salva();
+  var z=bozze()[r], dal=DUVRI_LETTO&&DUVRI_LETTO[r]&&DUVRI_LETTO[r].length;
+  DOC=(z&&z.lavori&&z.lavori.length)?z:{reparto:r,dal:DOC.dal,al:DOC.al,duvri:DOC.duvri,lavori:[]}; DOC.reparto=r; $("#cerca-lav").value="";
+  if(!DOC.lavori.length&&dal){ riempiDaDuvri(r); esito("Caricati "+DOC.lavori.length+" lavori di "+REP_NOME[r]+" dal DUVRI.","ok"); }
+  else { ["dal","al","duvri"].forEach(function(k){ $("#"+k).value=DOC[k]||""; }); salva(); disegna(); if(DOC.lavori.length) esito(REP_NOME[r]+": ritrovata la bozza con "+DOC.lavori.length+(DOC.lavori.length===1?" lavoro.":" lavori."),"info"); } }; });
+["dal","al","duvri"].forEach(function(k){ $("#"+k).onchange=function(){ DOC[k]=this.value;
+    if(k==="dal"&&DOC.dal&&!DOC.duvri){ DOC.duvri=venerdiPrima(DOC.dal); $("#duvri").value=DOC.duvri; esito("Data del DUVRI proposta: "+dataIt(DOC.duvri)+" (il venerdì prima). Controllala.","info"); }
+    salva(); }; });
+$("#scrivi").onclick=function(){ chiedi({titolo:"Nuovo lavoro",testo:"Scrivi il nome del lavoro: resta salvato in libreria per le prossime volte.",campo:true,valore:$("#cerca-lav").value.trim(),segnaposto:"Es. Sostituzione flessibile T3",ok:"Aggiungi"}).then(aggiungiNuovo); };
+$("#barra-vai").onclick=function(){ $("#col-b").scrollIntoView({behavior:"smooth",block:"start"}); };
+window.addEventListener("resize",function(){ document.body.classList.toggle("con-barra",!$("#barra").hidden&&window.innerWidth<1000); });
 $("#crea").onclick=crea;
 $("#cerca-lav").addEventListener("input",function(){ disegna(); });
 $("#condividi").onclick=function(){
-  var err=controlla(); if(err){ esito(err,"ko"); $("#esito").scrollIntoView({block:"center"}); return; }
-  if(!PDF_PRONTO){ esito("Un attimo: preparo il PDF, poi premi di nuovo.","info"); $("#esito").scrollIntoView({block:"center"}); preparaPdf().then(function(){ esito("Pronto: premi di nuovo «Manda su WhatsApp».","ok"); }).catch(function(){ esito("Serve la connessione la prima volta.","ko"); }); return; }
+  var err=controlla(); if(err){ esito(err,"ko");  return; }
+  if(!PDF_PRONTO){ esito("Un attimo: preparo il PDF, poi premi di nuovo.","info");  preparaPdf().then(function(){ esito("Pronto: premi di nuovo «Manda su WhatsApp».","ok"); }).catch(function(){ esito("Serve la connessione la prima volta.","ko"); }); return; }
   var pdf=creaPdfModAR(window.jspdf.jsPDF,DOC,LOGO_URL), nome=nomeFileModAR(DOC).replace(/\.xlsx$/,".pdf");
   var f=new File([pdf.output("blob")],nome,{type:"application/pdf"});
   if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:nome}).catch(function(){}); esito("Nell'elenco che si apre scegli WhatsApp e poi il contatto o il gruppo.","info"); }
   else { pdf.save(nome); esito("Questo telefono non permette di allegarlo da qui: ho scaricato «"+nome+"», allegalo da WhatsApp (graffetta, Documento).","info"); }
-  $("#esito").scrollIntoView({block:"center"});
+  
 };
-$("#svuota").onclick=function(){ if(confirm("Ricominciare da capo? Si perdono i lavori inseriti.")){ DOC={reparto:DOC.reparto,dal:"",al:"",duvri:"",lavori:[]}; ["dal","al","duvri"].forEach(function(k){$("#"+k).value=""}); salva(); disegna(); } };
+$("#svuota").onclick=function(){ chiedi({titolo:"Ricominciare da capo?",testo:"Tolgo i lavori e le date di "+REP_NOME[DOC.reparto]+". La libreria resta.",ok:"Ricomincia",pericolo:true}).then(function(si){ if(!si) return;
+  DOC={reparto:DOC.reparto,dal:"",al:"",duvri:"",lavori:[]}; ["dal","al","duvri"].forEach(function(k){$("#"+k).value=""}); salva(); disegna(); esito("Fatto: si riparte da zero.","info"); }); };
 $("#esci").onclick=esci;
 accesso("Mod. A.R. settimanale","modar",function(r){
   if(r){ $("#esci").hidden=false; $("#sotto").textContent="Analisi dei rischi · "+r.nome; }
