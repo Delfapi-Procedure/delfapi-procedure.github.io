@@ -1,5 +1,5 @@
 /* Procedure e sicurezza – Delfapi: funzionamento senza campo */
-var VERS = "v7";
+var VERS = "v8";
 var SHELL = "shell-" + VERS, MEDIA = "media-" + VERS, ESTERNO = "esterno-" + VERS;
 var PRECACHE = ["./", "./index.html", "./manifest.webmanifest", "./marchio.png", "./logo.png", "./icona-192.png", "./icona-512.png", "./icona-180.png"];
 
@@ -25,7 +25,7 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url), stessa = url.origin === self.location.origin;
 
   // Pagina: prima la rete (così gli aggiornamenti arrivano), se manca il campo la copia salvata
-  if (req.mode === "navigate" || (stessa && /\/(index\.html|controlli\.html|rifornimento\.html|giornaliera\.html|richiesta\.html|modar\.html)?$/.test(url.pathname))) {
+  if (req.mode === "navigate" || (stessa && /\/(index\.html|controlli\.html|rifornimento\.html|giornaliera\.html|richiesta\.html|consegna-dpi\.html|modar\.html)?$/.test(url.pathname))) {
     e.respondWith(fetch(url.origin + url.pathname + url.search, { cache: "no-store", credentials: "same-origin" }).then(function (r) { var cp = r.clone(); caches.open(SHELL).then(function (c) { c.put(url.origin + url.pathname, cp); }); return r; })
       .catch(function () { return caches.match(url.origin + url.pathname).then(function (r) { return r || caches.match("./index.html"); }); }));
     return;
