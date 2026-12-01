@@ -86,44 +86,66 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .etic{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700}.etic.ok{background:#dff5d8;color:#14501f}.etic.no{background:#fff1cc;color:#7a5200}
 .mini{border:2px solid var(--blu);background:transparent;color:var(--blu);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px}
 #stampa{display:none}
-@media print{body>*:not(#stampa){display:none!important}body::before{display:none}#stampa{display:block;color:#000;font:11pt/1.4 Barlow,Arial,sans-serif}
- #stampa h1{font:700 20pt "Barlow Condensed",Arial,sans-serif;margin:0 0 6px;border-bottom:4px solid #f2b600;padding-bottom:4px}
- #stampa table{width:100%;border-collapse:collapse;margin:8px 0}#stampa td,#stampa th{border:1px solid #999;padding:4px 6px;text-align:left}
- #stampa .f{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}#stampa .f img{height:70px;display:block}#stampa .l{border-top:1px solid #000;font-size:9pt;padding-top:3px}}
+@media print{html,body{background:#fff!important}body>*:not(#stampa){display:none!important}body::before{display:none}#stampa{display:block;color:#000}}
+
+.modtxt{background:var(--carta);border:2px solid var(--riga);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--testo-2);margin-top:10px}
+.modtxt b{color:var(--testo)}.modtxt ol{margin:6px 0 0 18px;padding:0}
+.sez-firma{margin-top:14px;font-weight:700}
+.li .tg select{height:38px;border:2px solid #cfd6dd;border-radius:8px;font:600 16px "Barlow",sans-serif;background:#fff;color:#141414}
+.riga-v{font-size:12px;color:#4a5560;font-weight:600}
+@media print{
+ @page{size:A4;margin:12mm 14mm}
+ #stampa .hd{text-align:center}#stampa .hd img{height:62px}#stampa .hd .rs{font:700 22pt Arial,sans-serif;margin:2px 0 0}#stampa .hd .ind{font:13pt Arial,sans-serif;margin:0 0 10px}
+ #stampa .tit{border:1.5px solid #000;text-align:center;font:15pt Arial,sans-serif;padding:3px;margin:6px 0 10px;letter-spacing:.5px}
+ #stampa p{margin:3px 0;font:10pt Arial,sans-serif}
+ #stampa .dip{font:13pt Arial,sans-serif;margin:12px 0 8px}#stampa .dip u{text-decoration:none;border-bottom:1px solid #000;padding:0 8px;font-weight:700}
+ #stampa table.mod{width:100%;border-collapse:collapse;font:9pt Arial,sans-serif;margin:6px 0 10px}
+ #stampa table.mod td,#stampa table.mod th{border:1px solid #000;padding:3px 5px;vertical-align:middle;text-align:left}
+ #stampa table.mod th{background:#fff2cc;font-weight:400;font-size:8.5pt}#stampa table.mod .pic{font-size:6.5pt;width:20%}#stampa table.mod .q{text-align:center;width:11%;font-weight:700}
+ #stampa table.mod .lab{width:9%}#stampa table.mod .val{font-weight:700}#stampa .x{display:inline-block;width:11px;height:11px;border:1px solid #000;text-align:center;line-height:10px;font-size:9px;margin-right:3px}
+ #stampa ol{margin:2px 0 8px 18px;padding:0;font:9.5pt Arial,sans-serif}#stampa .lav{font:9.5pt Arial,sans-serif;text-align:justify;margin-top:8px}
+ #stampa .firme{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:18px;font:9pt Arial,sans-serif}
+ #stampa .firme .sp{height:70px;display:flex;align-items:flex-end}#stampa .firme img{height:66px}#stampa .firme .ln{border-top:1px solid #000;padding-top:2px}
+ #stampa .nota{font:7.5pt Arial,sans-serif;color:#444;margin-top:10px}}
 </style>
 </head>
 <body>
 <header class="testata"><div class="testata-in">
   <img src="marchio.png" alt="Delfapi">
-  <div><h1>Consegna DPI</h1><div class="sotto" id="sotto">con la firma del lavoratore</div></div>
+  <div><h1>Consegna DPI</h1><div class="sotto" id="sotto">verbale di consegna con firma</div></div>
   <button class="esci" id="esci" hidden>Esci</button>
 </div></header>
 <main class="pagina">
   <div class="avviso" id="modo" hidden></div>
-  <h2 class="passo"><span>1</span> A chi</h2>
-  <label class="campo"><span>Lavoratore</span><input id="dip" list="dl-dip" placeholder="Nome e cognome" autocomplete="off"></label><datalist id="dl-dip"></datalist>
-  <label class="campo"><span>Motivo</span><select id="mot"><option>Sostituzione per usura</option><option>Prima dotazione</option><option>Sostituzione a scadenza</option><option>Rottura</option><option>Smarrimento</option><option>Consumabile</option></select></label>
-  <h2 class="passo"><span>2</span> Cosa consegni <small id="n-lista"></small></h2>
-  <p class="aiuto">Tocca i DPI: ogni tocco aggiunge 1. Taglia e quantità si correggono nella lista.</p>
+  <h2 class="passo"><span>1</span> Dipendente</h2>
+  <label class="campo"><span>Nome e cognome</span><input id="dip" list="dl-dip" placeholder="Nome e cognome" autocomplete="off"></label><datalist id="dl-dip"></datalist>
+  <label class="campo"><span>Data di consegna</span><input id="data" type="date"></label>
+  <label class="campo"><span>Motivo (solo per l'archivio, non va sul verbale)</span><select id="mot"><option>Sostituzione per usura</option><option>Prima dotazione</option><option>Sostituzione a scadenza</option><option>Rottura</option><option>Smarrimento</option><option>Consumabile</option></select></label>
+  <h2 class="passo"><span>2</span> DPI consegnati <small id="n-lista"></small></h2>
+  <p class="aiuto">Tocca i DPI: ogni tocco aggiunge 1. Misura, taglia o tipo si scrivono nella lista.</p>
   <div id="cat"></div>
   <div class="foglio" id="lista" style="margin-top:14px"></div>
-  <div id="add3"></div>
-  <label class="campo"><span>Consegnato da</span><input id="da" autocomplete="off"></label>
-  <label class="campo"><span>Note (facoltative)</span><textarea id="nota"></textarea></label>
-  <h2 class="passo"><span>3</span> Firma</h2>
-  <div class="dich" id="dich"></div>
+  <h2 class="passo"><span>3</span> Firme</h2>
+  <div class="modtxt"><b>Il Datore di lavoro attesta:</b><ol><li>di aver informato e formato il lavoratore dei rischi dai quali il D.P.I. lo protegge ai sensi del D.L. 81/2008 art. 77 co. 4;</li><li>di aver addestrato il lavoratore circa l'uso corretto e l'utilizzo pratico dei D.P.I. ai sensi D.L. 81/2008 art. 77 co. 5.</li></ol></div>
+  <div class="modtxt" id="dich"></div>
+  <div class="sez-firma">Firma del dipendente</div>
   <div class="pad-box"><canvas class="pad" id="pad"></canvas><button class="pad-x" id="padx">Cancella</button></div>
-  <div class="azioni"><button class="btn verde" id="salva">Salva la consegna firmata</button></div>
+  <label class="campo" style="margin-top:16px"><span>Responsabile consegna DPI</span><input id="da" autocomplete="off" placeholder="Nome di chi consegna"></label>
+  <div class="sez-firma">Firma del responsabile consegna DPI</div>
+  <div class="pad-box"><canvas class="pad" id="pad2"></canvas><button class="pad-x" id="padx2">Cancella</button></div>
+  <label class="campo" style="margin-top:16px"><span>Note (facoltative, non vanno sul verbale)</span><textarea id="nota"></textarea></label>
+  <div class="azioni"><button class="btn verde" id="salva">Salva il verbale firmato</button></div>
   <div class="esito" id="esito"></div>
-  <h2 class="passo"><span>✓</span> Consegne su questo telefono <small id="n-salv"></small></h2>
+  <h2 class="passo"><span>✓</span> Verbali su questo telefono <small id="n-salv"></small></h2>
   <div class="foglio salvate" id="salvate"></div>
-  <div class="azioni"><button class="btn" id="inviapc">Manda al PC le nuove</button></div>
+  <div class="azioni"><button class="btn" id="inviapc">Manda al PC i nuovi</button></div>
   <p class="aiuto" style="margin-top:8px">Crea un file da aprire nel Gestionale DPI (Consegne → Importa dal telefono). Puoi mandarlo con WhatsApp, email o Drive.</p>
-  <button class="svuota" id="pulisci">Togli dal telefono quelle già mandate al PC</button>
+  <button class="svuota" id="pulisci">Togli dal telefono quelli già mandati al PC</button>
   <a class="torna" href="./">‹ Torna a Procedure e sicurezza</a>
 </main>
 <div id="stampa"></div>
 <script>
+
 (function(){
 "use strict";
 var API = "";                 // indirizzo /exec dell'app web Google (da inserire)
@@ -169,106 +191,139 @@ var VETRO=function(scuro){ return '<svg viewBox="0 0 56 44"><rect x="4" y="6" wi
 var MASCHERA='<svg viewBox="0 0 48 48"><path d="M8 10 q16 -8 32 0 v22 q-16 14 -32 0z" fill="#2f3a44"/><rect x="13" y="16" width="22" height="9" rx="2" fill="#1b5e20"/></svg>';
 var UGELLO='<svg viewBox="0 0 48 48"><path d="M14 6 h20 l-3 30 h-14z" fill="#c77d3a"/><rect x="19" y="36" width="10" height="6" fill="#9aa3ab"/></svg>';
 
-var DICH="Il lavoratore dichiara di aver ricevuto i dispositivi di protezione individuale elencati, di essere stato informato sui rischi dai quali lo proteggono e sul loro corretto utilizzo, e si impegna a utilizzarli in modo appropriato, a conservarli con cura, a non apportarvi modifiche e a segnalare subito qualsiasi difetto o inconveniente (artt. 20 e 78 D.Lgs. 81/2008).";
+
+var AZIENDA="DELFAPI S.r.l.", INDIRIZZO="Via S. Rocco, 12 - 24060 SOLTO COLLINA (BG)", DATORE="Favero Francesco", AZ_TESTO="DELFAPI SRL";
+var DICH="Il lavoratore firmatario della presente dichiara di osservare le norme e le disposizioni aziendali in materia di sicurezza e di utilizzare i mezzi di protezione individuali messi a sua disposizione dall'azienda conformemente alle informazioni ricevute, di aver cura dei D.P.I messi a sua disposizione e di non apportare modifiche agli stessi di propria iniziativa, in ottemperanza di quanto disposto dall'art. 20 Dlgs 81/08 \u201cObblighi dei lavoratori\u201d.";
+/* righe del modulo ufficiale */
+var RIGHE=[["GUANTI","MISURA"],["ELMETTO","MISURA"],["CUFFIE ANTIRUMORE","MISURA"],["TAPPI OTOPROTETTORI","MISURA"],["MASCHERINA ANTIPOLVERE","TIPO"],["SCARPE ANTINFORTUNISTICHE","MISURA"],["INDUMENTO ALTA VISIBILITA'","TIPO"],["OCCHIALI PROTETTIVI",""],["ALTRO","TIPO"]];
 var ELMETTO='<svg viewBox="0 0 48 48"><path d="M8 32 q0-20 16-20 q16 0 16 20z" fill="#f2b600"/><rect x="5" y="31" width="38" height="5" rx="2" fill="#c99700"/></svg>';
 var IMBRACO='<svg viewBox="0 0 48 48"><circle cx="24" cy="8" r="4" fill="currentColor"/><path d="M16 14 L32 14 L28 30 L20 30Z M14 14 L34 34 M34 14 L14 34" stroke="#e8590c" stroke-width="3" fill="none"/><path d="M20 30 L17 44 M28 30 L31 44" stroke="currentColor" stroke-width="3"/></svg>';
+/* [nome sul pulsante, icona, riga del modulo, tipo già scritto, tipo di misura] */
 var DPI=[
- {n:"Testa, occhi e udito",c:"#1f5fae",a:[["Elmetto",ELMETTO],["Occhiali di protezione","🥽"],["Occhiali da taglio (cannello)","🥽🔥"],["Visiera","🛡️"],["Tappi auricolari","👂"],["Cuffie antirumore","🎧"]]},
- {n:"Vie respiratorie e saldatura",c:"#e8590c",a:[["Mascherina FFP2","😷"],["Mascherina FFP3","😷"],["Maschera da saldatura",MASCHERA],["Guanti anticalore saldatura","🧤🔥"],["Grembiule da saldatore","🦺"],["Ghette da saldatore","🥾"]]},
- {n:"Mani, piedi e vestiario",c:"#1e7a3a",a:[["Guanti da lavoro","🧤"],["Scarpe antinfortunistiche","🥾"],["Tuta","🥼"],["Giacca alta visibilità","🦺"],["Pantaloni alta visibilità","👖"],["Giubbotto invernale","🧥"]]},
- {n:"Anticaduta",c:"#b4231a",a:[["Imbracatura anticaduta",IMBRACO],["Cordino con assorbitore","🪢"],["Doppio cordino","🪢"]]}
+ {n:"DPI del verbale",c:"#1f5fae",a:[["Guanti da lavoro","🧤","GUANTI","","misura"],["Elmetto con mentoniera",ELMETTO,"ELMETTO","",""],["Cuffie antirumore","🎧","CUFFIE ANTIRUMORE","",""],["Tappi otoprotettori","👂","TAPPI OTOPROTETTORI","",""],
+   ["Mascherina FFP2","😷","MASCHERINA ANTIPOLVERE","FFP2",""],["Mascherina FFP3","😷","MASCHERINA ANTIPOLVERE","FFP3",""],["Scarpe antinfortunistiche","🥾","SCARPE ANTINFORTUNISTICHE","","misura"],
+   ["Giacca alta visibilità","🦺","INDUMENTO ALTA VISIBILITA'","giacca","taglia"],["Pantaloni alta visibilità","👖","INDUMENTO ALTA VISIBILITA'","pantaloni","taglia"],["Gilet alta visibilità","🦺","INDUMENTO ALTA VISIBILITA'","gilet","taglia"],["Occhiali protettivi","🥽","OCCHIALI PROTETTIVI","",""]]},
+ {n:"Altri DPI (sul verbale nella riga ALTRO)",c:"#e8590c",a:[["Guanti anticalore saldatura","🧤🔥","ALTRO","","misura"],["Maschera da saldatura",MASCHERA,"ALTRO","",""],["Occhiali da taglio (cannello)","🥽🔥","ALTRO","",""],["Visiera","🛡️","ALTRO","",""],
+   ["Grembiule da saldatore","🦺","ALTRO","",""],["Ghette da saldatore","🥾","ALTRO","",""],["Tuta","🥼","ALTRO","","taglia"],["Giubbotto invernale","🧥","ALTRO","","taglia"],
+   ["Imbracatura anticaduta",IMBRACO,"ALTRO","",""],["Cordino con assorbitore","🪢","ALTRO","",""]]}
 ];
-var TERZA=["Imbracatura anticaduta","Cordino con assorbitore","Doppio cordino","Mascherina FFP2","Mascherina FFP3","Tappi auricolari","Cuffie antirumore","Guanti anticalore saldatura"];
+var INFO={}; DPI.forEach(function(c){ c.a.forEach(function(a){ INFO[a[0]]={riga:a[2],tipo:a[3],mis:a[4]}; }); });
+function info(n){ return INFO[n]||{riga:"ALTRO",tipo:"",mis:""}; }
 var LISTA=[], SALV=[];
 function ls(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)||"null"); return v==null?d:v; }catch(e){ return d; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 function altri(){ return ls("dpi-altri",[]); }
 function qta(n){ var r=LISTA.filter(function(x){return x.n===n})[0]; return r?r.q:0; }
 function disegnaCat(){
-  var cats=DPI.concat([{n:"Altro",c:"#7a8590",a:altri().map(function(x){return [x,"📦"]})}]);
-  $("#cat").innerHTML=cats.map(function(c){ return '<h2 class="cath" style="--c:'+c.c+'"><i></i>'+esc(c.n)+'</h2><div class="tiles">'+
+  var cats=DPI.slice(); cats[1]={n:cats[1].n,c:cats[1].c,a:cats[1].a.concat(altri().map(function(x){return [x,"📦","ALTRO","",""]}))};
+  $("#cat").innerHTML=cats.map(function(c,ci){ return '<h2 class="cath" style="--c:'+c.c+'"><i></i>'+esc(c.n)+'</h2><div class="tiles">'+
     c.a.map(function(a){ var q=qta(a[0]); return '<button class="tile'+(q?" on":"")+'" data-n="'+esc(a[0])+'"><div class="ic">'+a[1]+'</div><span>'+esc(a[0])+'</span><b>'+q+'</b></button>'; }).join("")+
-    (c.n==="Altro"?'<button class="tile nuovo" id="nuovo"><div class="ic">＋</div><span>Aggiungi un altro DPI</span></button>':'')+'</div>'; }).join("");
+    (ci===1?'<button class="tile nuovo" id="nuovo"><div class="ic">＋</div><span>Aggiungi un altro DPI</span></button>':'')+'</div>'; }).join("");
   document.querySelectorAll(".tile[data-n]").forEach(function(b){ b.onclick=function(){ cambia(b.dataset.n,1); if(navigator.vibrate) navigator.vibrate(15); }; });
   $("#nuovo").onclick=function(){ var t=(prompt("Nome del DPI (resterà tra i pulsanti di questo telefono):")||"").trim(); if(!t) return; var a=altri(); if(a.indexOf(t)<0){ a.push(t); lsSet("dpi-altri",a); } cambia(t,1); };
 }
 function cambia(n,d){ var r=LISTA.filter(function(x){return x.n===n})[0]; if(!r){ if(d<=0) return; r={n:n,q:0,tg:""}; LISTA.push(r); } r.q=Math.max(0,r.q+d); if(!r.q) LISTA=LISTA.filter(function(x){return x!==r}); disegnaCat(); disegnaLista(); }
 function disegnaLista(){
   $("#n-lista").textContent=LISTA.length?LISTA.length+(LISTA.length===1?" DPI":" DPI diversi"):"";
-  $("#lista").innerHTML=LISTA.length?LISTA.map(function(r,i){ return '<div class="li"><div class="n">'+esc(r.n)+'</div><div class="q"><button data-i="'+i+'" data-d="-1" aria-label="Meno">−</button><input data-i="'+i+'" inputmode="numeric" value="'+r.q+'" aria-label="Quantità"><button data-i="'+i+'" data-d="1" aria-label="Più">+</button></div><button class="x" data-i="'+i+'" aria-label="Togli">×</button><div class="tg"><span>Taglia</span><input data-i="'+i+'" value="'+esc(r.tg)+'" placeholder="se serve"></div></div>'; }).join("")
+  $("#lista").innerHTML=LISTA.length?LISTA.map(function(r,i){ var f=info(r.n), et=f.mis==="misura"?"Misura":f.mis==="taglia"?"Taglia":"Misura / tipo";
+    return '<div class="li"><div class="n">'+esc(r.n)+'<small class="riga-v">sul verbale: '+esc(f.riga)+(f.tipo?" – "+f.tipo:"")+'</small></div><div class="q"><button data-i="'+i+'" data-d="-1" aria-label="Meno">−</button><input data-i="'+i+'" inputmode="numeric" value="'+r.q+'" aria-label="Quantità"><button data-i="'+i+'" data-d="1" aria-label="Più">+</button></div><button class="x" data-i="'+i+'" aria-label="Togli">×</button>'+
+      '<div class="tg"><span>'+et+'</span><input data-i="'+i+'" value="'+esc(r.tg)+'" placeholder="se serve"></div></div>'; }).join("")
     :'<div class="vuoto">Ancora niente: tocca i DPI qui sopra.</div>';
   document.querySelectorAll("#lista .q button").forEach(function(b){ b.onclick=function(){ cambia(LISTA[+b.dataset.i].n,+b.dataset.d); }; });
   document.querySelectorAll("#lista .q input").forEach(function(x){ x.onchange=function(){ var r=LISTA[+x.dataset.i]; cambia(r.n,(parseInt(x.value,10)||0)-r.q); }; });
   document.querySelectorAll("#lista .x").forEach(function(b){ b.onclick=function(){ LISTA.splice(+b.dataset.i,1); disegnaCat(); disegnaLista(); }; });
   document.querySelectorAll("#lista .tg input").forEach(function(x){ x.oninput=function(){ LISTA[+x.dataset.i].tg=x.value.trim(); }; });
-  var terza=LISTA.some(function(r){return TERZA.indexOf(r.n)>=0});
-  $("#add3").innerHTML=terza?'<label class="check"><input type="checkbox" id="add3c"> Il lavoratore ha ricevuto l\'addestramento all\'uso dei DPI di III categoria consegnati</label>':"";
 }
-/* firma */
-var ctx=null,vuoto=true,giu=false,ult=null;
-function padInit(){ var c=$("#pad"),r=c.getBoundingClientRect(),k=window.devicePixelRatio||1; c.width=Math.round(r.width*k); c.height=Math.round(r.height*k);
-  ctx=c.getContext("2d"); ctx.setTransform(k,0,0,k,0,0); ctx.lineWidth=2.6; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle="#0d1b2a"; ctx.fillStyle="#0d1b2a"; vuoto=true;
+/* riquadri firma */
+function Pad(c){ var me={vuoto:true}, ctx, giu=false, ult=null;
+  me.init=function(){ var r=c.getBoundingClientRect(),k=window.devicePixelRatio||1; c.width=Math.round(r.width*k); c.height=Math.round(r.height*k);
+    ctx=c.getContext("2d"); ctx.setTransform(k,0,0,k,0,0); ctx.lineWidth=2.6; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle="#0d1b2a"; ctx.fillStyle="#0d1b2a"; me.vuoto=true; };
   function pos(e){ var b=c.getBoundingClientRect(); return {x:e.clientX-b.left,y:e.clientY-b.top}; }
-  c.onpointerdown=function(e){ e.preventDefault(); c.setPointerCapture(e.pointerId); giu=true; ult=pos(e); ctx.beginPath(); ctx.arc(ult.x,ult.y,1.2,0,7); ctx.fill(); vuoto=false; };
+  c.onpointerdown=function(e){ e.preventDefault(); c.setPointerCapture(e.pointerId); giu=true; ult=pos(e); ctx.beginPath(); ctx.arc(ult.x,ult.y,1.2,0,7); ctx.fill(); me.vuoto=false; };
   c.onpointermove=function(e){ if(!giu) return; var p=pos(e); ctx.beginPath(); ctx.moveTo(ult.x,ult.y); ctx.lineTo(p.x,p.y); ctx.stroke(); ult=p; };
-  c.onpointerup=c.onpointercancel=function(){ giu=false; }; }
-function padImg(){ var c=$("#pad"),o=document.createElement("canvas"); o.width=600; o.height=Math.round(600*c.height/c.width); var x=o.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,o.width,o.height); x.drawImage(c,0,0,o.width,o.height); return o.toDataURL("image/png"); }
+  c.onpointerup=c.onpointercancel=function(){ giu=false; };
+  me.img=function(){ var o=document.createElement("canvas"); o.width=600; o.height=Math.round(600*c.height/c.width); var x=o.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,o.width,o.height); x.drawImage(c,0,0,o.width,o.height); return o.toDataURL("image/png"); };
+  return me; }
+var P1,P2;
 function esito(t,c){ var e=$("#esito"); e.className="esito on "+c; e.textContent=t; }
 function nid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
-$("#padx").onclick=padInit;
 $("#salva").onclick=function(){
-  var nome=$("#dip").value.trim();
-  if(!nome) return esito("Scrivi il nome del lavoratore.","ko");
+  var nome=$("#dip").value.trim(), resp=$("#da").value.trim();
+  if(!nome) return esito("Scrivi il nome del dipendente.","ko");
   if(!LISTA.length) return esito("Tocca almeno un DPI.","ko");
-  if(vuoto) return esito("Manca la firma del lavoratore.","ko");
-  var a3=$("#add3c");
-  var c={id:nid(),data:oggiIso(),ora:new Date().toTimeString().slice(0,5),dip:nome,mot:$("#mot").value,da:$("#da").value.trim(),note:$("#nota").value.trim(),add:!!(a3&&a3.checked),
-    righe:LISTA.map(function(r){return {nome:r.n,tg:r.tg||"",q:r.q}}),firma:padImg(),inviata:false};
+  if(P1.vuoto) return esito("Manca la firma del dipendente.","ko");
+  if(!resp) return esito("Scrivi il nome del responsabile della consegna.","ko");
+  if(P2.vuoto) return esito("Manca la firma del responsabile della consegna.","ko");
+  var c={id:nid(),data:$("#data").value||oggiIso(),ora:new Date().toTimeString().slice(0,5),dip:nome,mot:$("#mot").value,da:resp,note:$("#nota").value.trim(),add:true,
+    righe:LISTA.map(function(r){ var f=info(r.n); return {nome:r.n,tg:r.tg||"",q:r.q,riga:f.riga,tipo:f.tipo}; }),firma:P1.img(),firmaR:P2.img(),inviata:false};
   SALV.unshift(c);
-  if(!lsSet("dpi-consegne",SALV)){ SALV.shift(); return esito("Memoria del telefono piena: manda al PC le consegne e toglile dal telefono, poi riprova.","ko"); }
+  if(!lsSet("dpi-consegne",SALV)){ SALV.shift(); return esito("Memoria del telefono piena: manda al PC i verbali e toglili dal telefono, poi riprova.","ko"); }
   var nomi=ls("dpi-nomi",[]); if(nomi.indexOf(nome)<0){ nomi.push(nome); nomi.sort(); lsSet("dpi-nomi",nomi); }
-  lsSet("dpi-da",c.da);
+  lsSet("dpi-da",resp);
   if(API){ post({azione:"consegna_dpi",pin:OP&&OP.pin,consegna:c}).then(function(r){ if(r&&r.ok){ c.foglio=true; lsSet("dpi-consegne",SALV); disegnaSalv(); } }).catch(function(){}); }
-  LISTA=[]; $("#nota").value=""; $("#dip").value=""; padInit(); disegnaCat(); disegnaLista(); disegnaNomi(); disegnaSalv();
-  esito("Consegna salvata con la firma di "+nome+". Ricordati di mandarla al PC.","ok");
+  LISTA=[]; $("#nota").value=""; $("#dip").value=""; $("#data").value=oggiIso(); P1.init(); P2.init(); disegnaCat(); disegnaLista(); disegnaNomi(); disegnaSalv();
+  esito("Verbale di "+nome+" salvato con le due firme. Ricordati di mandarlo al PC.","ok");
   window.scrollTo({top:$("#salvate").offsetTop-120,behavior:"smooth"});
 };
 function disegnaNomi(){ $("#dl-dip").innerHTML=ls("dpi-nomi",[]).map(function(n){return '<option value="'+esc(n)+'">'}).join(""); }
 function disegnaSalv(){
   var nuove=SALV.filter(function(c){return !c.inviata}).length;
-  $("#n-salv").textContent=SALV.length?(nuove?nuove+" da mandare al PC":"tutte mandate al PC"):"";
-  $("#salvate").innerHTML=SALV.length?SALV.map(function(c,i){ return '<div class="li"><div class="n">'+esc(c.dip)+' · '+dIt(c.data)+'<small>'+c.righe.map(function(r){return r.q+" × "+esc(r.nome)+(r.tg?" ("+esc(r.tg)+")":"")}).join(", ")+'</small><small>'+(c.inviata?'<span class="etic ok">mandata al PC</span>':'<span class="etic no">da mandare al PC</span>')+'</small></div><button class="mini" data-i="'+i+'">Verbale</button></div>'; }).join("")
-    :'<div class="vuoto">Nessuna consegna salvata.</div>';
+  $("#n-salv").textContent=SALV.length?(nuove?nuove+" da mandare al PC":"tutti mandati al PC"):"";
+  $("#salvate").innerHTML=SALV.length?SALV.map(function(c,i){ return '<div class="li"><div class="n">'+esc(c.dip)+' · '+dIt(c.data)+'<small>'+c.righe.map(function(r){return r.q+" × "+esc(r.nome)+(r.tg?" ("+esc(r.tg)+")":"")}).join(", ")+'</small><small>'+(c.inviata?'<span class="etic ok">mandato al PC</span>':'<span class="etic no">da mandare al PC</span>')+'</small></div><button class="mini" data-i="'+i+'">Verbale</button></div>'; }).join("")
+    :'<div class="vuoto">Nessun verbale salvato.</div>';
   document.querySelectorAll("#salvate .mini").forEach(function(b){ b.onclick=function(){ verbale(SALV[+b.dataset.i]); }; });
 }
-function verbale(c){
-  $("#stampa").innerHTML='<h1>Verbale di consegna DPI</h1><p>Data <b>'+dIt(c.data)+'</b> · Lavoratore <b>'+esc(c.dip)+'</b> · Motivo: '+esc(c.mot)+'</p><table><tr><th>DPI</th><th>Taglia</th><th>Q.tà</th></tr>'+
-    c.righe.map(function(r){return '<tr><td>'+esc(r.nome)+'</td><td>'+esc(r.tg||"—")+'</td><td>'+r.q+'</td></tr>'}).join("")+'</table><p style="font-size:9.5pt">'+esc(DICH)+(c.add?'<br><br>☒ Il lavoratore dichiara inoltre di aver ricevuto l\'addestramento all\'uso dei DPI di III categoria.':'')+'</p>'+(c.note?'<p>Note: '+esc(c.note)+'</p>':'')+
-    '<div class="f"><div><img src="'+c.firma+'" alt=""><div class="l">Firma del lavoratore (sullo schermo, '+dIt(c.data)+' ore '+esc(c.ora||"")+')</div></div><div><div style="height:70px"></div><div class="l">Consegnato da: '+esc(c.da)+'</div></div></div>';
-  setTimeout(function(){ window.print(); },100);
+/* verbale nello stesso schema del modulo ufficiale */
+function righeModulo(c){
+  return RIGHE.map(function(R){ var rr=c.righe.filter(function(r){ return (r.riga||"ALTRO")===R[0]; }), q=rr.reduce(function(s,r){return s+(+r.q||0)},0), val="";
+    if(R[0]==="MASCHERINA ANTIPOLVERE") return {R:R,q:q,ffp2:rr.some(function(r){return r.tipo==="FFP2"}),ffp3:rr.some(function(r){return r.tipo==="FFP3"}),val:rr.map(function(r){return r.tg}).filter(Boolean).join(", ")};
+    if(R[0]==="ALTRO") val=rr.map(function(r){ return r.nome+(r.tg?" ("+r.tg+")":"")+(rr.length>1?" ×"+r.q:""); }).join("; ");
+    else if(R[0]==="INDUMENTO ALTA VISIBILITA'") val=rr.map(function(r){ return (r.tipo||r.nome)+(r.tg?" "+r.tg:"")+(rr.length>1?" ×"+r.q:""); }).join("; ");
+    else if(R[0]==="GUANTI") val=rr.map(function(r){ return (r.nome!=="Guanti da lavoro"?r.nome+" ":"")+(r.tg||""); }).join("; ");
+    else val=rr.map(function(r){return r.tg}).filter(Boolean).join("; ");
+    return {R:R,q:q,val:val}; });
 }
+function verbaleHtml(c){
+  var X=function(b){ return '<span class="x">'+(b?"X":"")+'</span>'; };
+  return '<div class="hd"><img src="logo.png" alt="" onerror="this.style.display=\'none\'"><div class="rs">'+AZIENDA+'</div><div class="ind">'+INDIRIZZO+'</div></div>'+
+   '<div class="tit">VERBALE DI CONSEGNA D.P.I</div>'+
+   '<p>Il Sottoscritto '+DATORE+', Datore di Lavoro dell\'azienda '+AZ_TESTO+',</p><p>consegna in data: <b>'+dIt(c.data)+'</b></p>'+
+   '<p>I seguenti dispositivi di protezione individuali (D.P.I), in ottemperanza all\'art. 18 del Dlgs.81/08, al dipendente:</p>'+
+   '<div class="dip">DIPENDENTE: <u>'+esc(c.dip)+'</u></div>'+
+   '<table class="mod"><tr><th colspan="2">DESCRIZIONE D.P.I<br>CONSEGNATO:</th><th class="q">QUANTITA\'</th><th colspan="2" style="text-align:center">MISURA/TAGLIA/TIPO</th></tr>'+
+   righeModulo(c).map(function(x){ var R=x.R, q=x.q?x.q:"";
+     if(R[0]==="MASCHERINA ANTIPOLVERE") return '<tr><td class="pic">DESCRIZIONE D.P.I<br>CONSEGNATO:</td><td>'+R[0]+'</td><td class="q">'+q+'</td><td class="lab">TIPO</td><td>'+X(x.ffp2)+'FFP2 &nbsp; '+X(x.ffp3)+'FFP3'+(x.val?' &nbsp;'+esc(x.val):'')+'</td></tr>';
+     if(R[0]==="ELMETTO") return '<tr><td class="pic">DESCRIZIONE D.P.I<br>CONSEGNATO:</td><td>ELMETTO</td><td class="q">'+q+'</td><td class="lab">MISURA</td><td>Con mentoniera'+(x.val?' – <span class="val">'+esc(x.val)+'</span>':'')+'</td></tr>';
+     return '<tr><td class="pic">DESCRIZIONE D.P.I<br>CONSEGNATO:</td><td>'+R[0]+'</td><td class="q">'+q+'</td><td class="lab">'+R[1]+'</td><td class="val">'+esc(x.val)+'</td></tr>'; }).join("")+'</table>'+
+   '<p>Il Datore di lavoro attesta:</p><ol><li>Di aver informato e formato il lavoratore dei rischi dai quali il D.P.I. lo protegge ai sensi del D.L. 81/2008 art. 77 co. 4</li><li>Di aver addestrato il lavoratore circa l\u2019uso corretto e l\u2019utilizzo pratico dei D.P.I. ai sensi D.L. 81/2008 art. 77 co. 5</li></ol>'+
+   '<div class="lav">'+esc(DICH)+'</div>'+
+   '<div class="firme"><div><div class="sp">'+(c.firmaR?'<img src="'+c.firmaR+'" alt="">':'')+'</div><div class="ln">Firma Responsabile Consegna DPI – '+esc(c.da||"")+'<br>DATORE DI LAVORO</div></div>'+
+   '<div><div class="sp">'+(c.firma?'<img src="'+c.firma+'" alt="">':'')+'</div><div class="ln">Firma Dipendente</div></div></div>'+
+   '<div class="nota">Firme apposte sullo schermo il '+dIt(c.data)+(c.ora?' alle '+esc(c.ora):'')+'.</div>';
+}
+function verbale(c){ $("#stampa").innerHTML=verbaleHtml(c); setTimeout(function(){ window.print(); },150); }
 $("#inviapc").onclick=function(){
   var nuove=SALV.filter(function(c){return !c.inviata});
-  if(!nuove.length) return esito("Non ci sono consegne nuove da mandare.","info");
-  var nome="consegne-dpi-"+oggiIso()+".json", testo=JSON.stringify({programma:"consegne-dpi-app",creato:new Date().toISOString(),da:OP?OP.nome:"",consegne:nuove});
-  function segna(){ nuove.forEach(function(c){c.inviata=true}); lsSet("dpi-consegne",SALV); disegnaSalv(); esito(nuove.length+(nuove.length===1?" consegna mandata.":" consegne mandate.")+" Sul PC: Gestionale DPI → Consegne → Importa dal telefono.","ok"); }
-  try{
-    var f=new File([testo],nome,{type:"application/json"});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:"Consegne DPI"}).then(segna).catch(function(e){ if(e&&e.name!=="AbortError") scarica(); }); return; }
-  }catch(e){}
-  scarica();
+  if(!nuove.length) return esito("Non ci sono verbali nuovi da mandare.","info");
+  var nome="consegne-dpi-"+oggiIso()+".json", testo=JSON.stringify({programma:"consegne-dpi-app",versione:2,creato:new Date().toISOString(),da:OP?OP.nome:"",consegne:nuove});
+  function segna(){ nuove.forEach(function(c){c.inviata=true}); lsSet("dpi-consegne",SALV); disegnaSalv(); esito(nuove.length+(nuove.length===1?" verbale mandato.":" verbali mandati.")+" Sul PC: Gestionale DPI → Consegne → Importa dal telefono.","ok"); }
   function scarica(){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([testo],{type:"application/json"})); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); segna(); }
+  try{ var f=new File([testo],nome,{type:"application/json"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:"Verbali consegna DPI"}).then(segna).catch(function(e){ if(e&&e.name!=="AbortError") scarica(); }); return; } }catch(e){}
+  scarica();
 };
-$("#pulisci").onclick=function(){ var n=SALV.filter(function(c){return c.inviata}).length; if(!n) return esito("Non ci sono consegne già mandate da togliere.","info");
-  if(!confirm("Togliere dal telefono "+n+" consegne già mandate al PC? Restano nel Gestionale DPI.")) return; SALV=SALV.filter(function(c){return !c.inviata}); lsSet("dpi-consegne",SALV); disegnaSalv(); };
+$("#pulisci").onclick=function(){ var n=SALV.filter(function(c){return c.inviata}).length; if(!n) return esito("Non ci sono verbali già mandati da togliere.","info");
+  if(!confirm("Togliere dal telefono "+n+" verbali già mandati al PC? Restano nel Gestionale DPI.")) return; SALV=SALV.filter(function(c){return !c.inviata}); lsSet("dpi-consegne",SALV); disegnaSalv(); };
 $("#esci").onclick=esci;
 accesso("Consegna DPI","dpi",function(r){
-  if(r){ $("#esci").hidden=false; $("#sotto").textContent="con la firma del lavoratore · "+r.nome; }
-  else { $("#modo").hidden=false; $("#modo").textContent="Le consegne restano su questo telefono finché non le mandi al PC con il pulsante in fondo alla pagina."; }
-  $("#dich").textContent=DICH; SALV=ls("dpi-consegne",[]); $("#da").value=ls("dpi-da","")||(r?r.nome:"");
-  disegnaNomi(); disegnaCat(); disegnaLista(); disegnaSalv(); padInit();
+  if(r){ $("#esci").hidden=false; $("#sotto").textContent="verbale di consegna con firma · "+r.nome; }
+  else { $("#modo").hidden=false; $("#modo").textContent="I verbali restano su questo telefono finché non li mandi al PC con il pulsante in fondo alla pagina."; }
+  $("#dich").textContent=DICH; $("#data").value=oggiIso(); SALV=ls("dpi-consegne",[]); $("#da").value=ls("dpi-da","")||(r?r.nome:"");
+  P1=Pad($("#pad")); P2=Pad($("#pad2")); P1.init(); P2.init();
+  $("#padx").onclick=P1.init; $("#padx2").onclick=P2.init;
+  disegnaNomi(); disegnaCat(); disegnaLista(); disegnaSalv();
 });
-window.addEventListener("resize",function(){ if(vuoto) padInit(); });
+window.addEventListener("resize",function(){ if(P1&&P1.vuoto) P1.init(); if(P2&&P2.vuoto) P2.init(); });
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }
 })();
 </script>
