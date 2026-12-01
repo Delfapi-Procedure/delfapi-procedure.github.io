@@ -1,5 +1,5 @@
 /* Procedure e sicurezza – Delfapi: funzionamento senza campo */
-var VERS = "v9";
+var VERS = "v10";
 var SHELL = "shell-" + VERS, MEDIA = "media-" + VERS, ESTERNO = "esterno-" + VERS;
 var PRECACHE = ["./", "./index.html", "./manifest.webmanifest", "./marchio.png", "./logo.png", "./icona-192.png", "./icona-512.png", "./icona-180.png"];
 
