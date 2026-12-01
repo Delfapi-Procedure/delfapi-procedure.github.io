@@ -125,14 +125,11 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
   <p class="aiuto">Tocca i DPI: ogni tocco aggiunge 1. Misura, taglia o tipo si scrivono nella lista.</p>
   <div id="cat"></div>
   <div class="foglio" id="lista" style="margin-top:14px"></div>
-  <h2 class="passo"><span>3</span> Firme</h2>
+  <h2 class="passo"><span>3</span> Firma</h2>
   <div class="modtxt"><b>Il Datore di lavoro attesta:</b><ol><li>di aver informato e formato il lavoratore dei rischi dai quali il D.P.I. lo protegge ai sensi del D.L. 81/2008 art. 77 co. 4;</li><li>di aver addestrato il lavoratore circa l'uso corretto e l'utilizzo pratico dei D.P.I. ai sensi D.L. 81/2008 art. 77 co. 5.</li></ol></div>
   <div class="modtxt" id="dich"></div>
   <div class="sez-firma">Firma del dipendente</div>
   <div class="pad-box"><canvas class="pad" id="pad"></canvas><button class="pad-x" id="padx">Cancella</button></div>
-  <label class="campo" style="margin-top:16px"><span>Responsabile consegna DPI</span><input id="da" autocomplete="off" placeholder="Nome di chi consegna"></label>
-  <div class="sez-firma">Firma del responsabile consegna DPI</div>
-  <div class="pad-box"><canvas class="pad" id="pad2"></canvas><button class="pad-x" id="padx2">Cancella</button></div>
   <label class="campo" style="margin-top:16px"><span>Note (facoltative, non vanno sul verbale)</span><textarea id="nota"></textarea></label>
   <div class="azioni"><button class="btn verde" id="salva">Salva il verbale firmato</button></div>
   <div class="esito" id="esito"></div>
@@ -248,21 +245,18 @@ var P1,P2;
 function esito(t,c){ var e=$("#esito"); e.className="esito on "+c; e.textContent=t; }
 function nid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 $("#salva").onclick=function(){
-  var nome=$("#dip").value.trim(), resp=$("#da").value.trim();
+  var nome=$("#dip").value.trim(), resp=OP?OP.nome:"";
   if(!nome) return esito("Scrivi il nome del dipendente.","ko");
   if(!LISTA.length) return esito("Tocca almeno un DPI.","ko");
   if(P1.vuoto) return esito("Manca la firma del dipendente.","ko");
-  if(!resp) return esito("Scrivi il nome del responsabile della consegna.","ko");
-  if(P2.vuoto) return esito("Manca la firma del responsabile della consegna.","ko");
   var c={id:nid(),data:$("#data").value||oggiIso(),ora:new Date().toTimeString().slice(0,5),dip:nome,mot:$("#mot").value,da:resp,note:$("#nota").value.trim(),add:true,
-    righe:LISTA.map(function(r){ var f=info(r.n); return {nome:r.n,tg:r.tg||"",q:r.q,riga:f.riga,tipo:f.tipo}; }),firma:P1.img(),firmaR:P2.img(),inviata:false};
+    righe:LISTA.map(function(r){ var f=info(r.n); return {nome:r.n,tg:r.tg||"",q:r.q,riga:f.riga,tipo:f.tipo}; }),firma:P1.img(),inviata:false};
   SALV.unshift(c);
   if(!lsSet("dpi-consegne",SALV)){ SALV.shift(); return esito("Memoria del telefono piena: manda al PC i verbali e toglili dal telefono, poi riprova.","ko"); }
   var nomi=ls("dpi-nomi",[]); if(nomi.indexOf(nome)<0){ nomi.push(nome); nomi.sort(); lsSet("dpi-nomi",nomi); }
-  lsSet("dpi-da",resp);
   if(API){ post({azione:"consegna_dpi",pin:OP&&OP.pin,consegna:c}).then(function(r){ if(r&&r.ok){ c.foglio=true; lsSet("dpi-consegne",SALV); disegnaSalv(); } }).catch(function(){}); }
-  LISTA=[]; $("#nota").value=""; $("#dip").value=""; $("#data").value=oggiIso(); P1.init(); P2.init(); disegnaCat(); disegnaLista(); disegnaNomi(); disegnaSalv();
-  esito("Verbale di "+nome+" salvato con le due firme. Ricordati di mandarlo al PC.","ok");
+  LISTA=[]; $("#nota").value=""; $("#dip").value=""; $("#data").value=oggiIso(); P1.init(); disegnaCat(); disegnaLista(); disegnaNomi(); disegnaSalv();
+  esito("Verbale di "+nome+" salvato con la firma. Ricordati di mandarlo al PC.","ok");
   window.scrollTo({top:$("#salvate").offsetTop-120,behavior:"smooth"});
 };
 function disegnaNomi(){ $("#dl-dip").innerHTML=ls("dpi-nomi",[]).map(function(n){return '<option value="'+esc(n)+'">'}).join(""); }
@@ -297,9 +291,9 @@ function verbaleHtml(c){
      return '<tr><td class="pic">DESCRIZIONE D.P.I<br>CONSEGNATO:</td><td>'+R[0]+'</td><td class="q">'+q+'</td><td class="lab">'+R[1]+'</td><td class="val">'+esc(x.val)+'</td></tr>'; }).join("")+'</table>'+
    '<p>Il Datore di lavoro attesta:</p><ol><li>Di aver informato e formato il lavoratore dei rischi dai quali il D.P.I. lo protegge ai sensi del D.L. 81/2008 art. 77 co. 4</li><li>Di aver addestrato il lavoratore circa l\u2019uso corretto e l\u2019utilizzo pratico dei D.P.I. ai sensi D.L. 81/2008 art. 77 co. 5</li></ol>'+
    '<div class="lav">'+esc(DICH)+'</div>'+
-   '<div class="firme"><div><div class="sp">'+(c.firmaR?'<img src="'+c.firmaR+'" alt="">':'')+'</div><div class="ln">Firma Responsabile Consegna DPI – '+esc(c.da||"")+'<br>DATORE DI LAVORO</div></div>'+
+   '<div class="firme"><div><div class="sp"></div><div class="ln">Firma Responsabile Consegna DPI<br>DATORE DI LAVORO</div></div>'+
    '<div><div class="sp">'+(c.firma?'<img src="'+c.firma+'" alt="">':'')+'</div><div class="ln">Firma Dipendente</div></div></div>'+
-   '<div class="nota">Firme apposte sullo schermo il '+dIt(c.data)+(c.ora?' alle '+esc(c.ora):'')+'.</div>';
+   '<div class="nota">Firma del dipendente apposta sullo schermo il '+dIt(c.data)+(c.ora?' alle '+esc(c.ora):'')+'.</div>';
 }
 function verbale(c){ $("#stampa").innerHTML=verbaleHtml(c); setTimeout(function(){ window.print(); },150); }
 $("#inviapc").onclick=function(){
@@ -318,12 +312,10 @@ $("#esci").onclick=esci;
 accesso("Consegna DPI","dpi",function(r){
   if(r){ $("#esci").hidden=false; $("#sotto").textContent="verbale di consegna con firma · "+r.nome; }
   else { $("#modo").hidden=false; $("#modo").textContent="I verbali restano su questo telefono finché non li mandi al PC con il pulsante in fondo alla pagina."; }
-  $("#dich").textContent=DICH; $("#data").value=oggiIso(); SALV=ls("dpi-consegne",[]); $("#da").value=ls("dpi-da","")||(r?r.nome:"");
-  P1=Pad($("#pad")); P2=Pad($("#pad2")); P1.init(); P2.init();
-  $("#padx").onclick=P1.init; $("#padx2").onclick=P2.init;
+  $("#dich").textContent=DICH; $("#data").value=oggiIso(); SALV=ls("dpi-consegne",[]); P1=Pad($("#pad")); P1.init(); $("#padx").onclick=P1.init;
   disegnaNomi(); disegnaCat(); disegnaLista(); disegnaSalv();
 });
-window.addEventListener("resize",function(){ if(P1&&P1.vuoto) P1.init(); if(P2&&P2.vuoto) P2.init(); });
+window.addEventListener("resize",function(){ if(P1&&P1.vuoto) P1.init(); });
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }
 })();
 </script>
